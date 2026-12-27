@@ -320,10 +320,11 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
 .sticky-cta .btn{width:100%}
 
 /* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:1;transform:none}
+.js-reveal .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js-reveal .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none;transition:none}
+  .js-reveal .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
   .hero-badge .dot,.wave-top .live i{animation:none}
 }
@@ -359,6 +360,7 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
   .phase{padding:26px 22px 24px}
 }
 </style>
+<script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
 
