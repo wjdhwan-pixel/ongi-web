@@ -230,9 +230,9 @@ p{margin:0}
 .trust-ico svg{width:24px;height:24px}
 .trust-card h3{font-size:19px;font-weight:700}
 .trust-card p{font-size:14.8px;color:var(--ink-2);margin-top:8px}
-.trust-card ul{margin:8px 0 0;padding:0 0 0 2px;list-style:none;display:grid;gap:5px}
-.trust-card li{font-size:14.2px;color:var(--ink-2);display:flex;gap:8px}
-.trust-card li::before{content:"·";color:var(--amber);font-weight:900}
+.trust-card ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:5px}
+.trust-card li{font-size:14.2px;color:var(--ink-2);display:block;position:relative;padding-left:12px;line-height:1.6}
+.trust-card li::before{content:"·";color:var(--amber);font-weight:900;position:absolute;left:0;top:0}
 
 /* ---------- reserve form ---------- */
 .reserve{background:linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);border-top:1px solid var(--line)}
