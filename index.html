@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>온기 (ONGI) — 사라지지 않는 부모님의 목소리, 가족만의 온기</title>
-<meta name="description" content="앱 설치·로그인 없이, 부모님이 정해진 시간에 걸려오는 전화만 받으면 인생 이야기와 실제 목소리가 가족의 영구 자산(자서전·영상·음성 아카이브)으로 남습니다. 무료 파일럿 10가족 · 사전예약 50% 얼리버드.">
+<meta name="description" content="앱 설치·로그인 없이, 부모님이 정해진 시간에 걸려오는 전화만 받으면 인생 이야기와 실제 목소리가 가족의 영구 자산(자서전·영상·음성 아카이브)으로 남습니다. 무료 파일럿 10가족 · 초기 런칭 할인 요금제.">
 <meta property="og:title" content="온기 (ONGI) — 사라지지 않는 부모님의 목소리, 가족만의 온기">
 <meta property="og:description" content="전화 한 통으로 남기는 부모님의 인생 자서전과 실제 목소리. 무료 파일럿 10가족 사전예약 받는 중.">
 <meta property="og:type" content="website">
@@ -12,7 +12,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🕯️%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700;900&family=Noto+Sans+KR:wght@400;500;700;800&family=JetBrains+Mono:wght@600;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
@@ -54,6 +54,7 @@ a{color:inherit}
 button{font-family:inherit}
 h1,h2,h3,h4{font-family:var(--serif);line-height:1.3;letter-spacing:-.01em;margin:0}
 p{margin:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
 .wrap{width:min(100% - 44px,var(--max));margin-inline:auto}
 .section{padding:96px 0}
 .eyebrow{
@@ -212,16 +213,89 @@ p{margin:0}
 .pricing .eyebrow::before{background:var(--amber-2)}
 .pricing .h2{color:#FBF3E4}
 .pricing .lead{color:#CDB89A}
-.price-grid{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-.price-card{background:rgba(255,248,236,.06);border:1px solid rgba(247,237,220,.16);border-radius:20px;padding:24px 22px;display:flex;flex-direction:column;gap:6px}
-.price-card.hot{background:linear-gradient(160deg,rgba(231,163,84,.22),rgba(231,163,84,.08));border-color:rgba(231,163,84,.5)}
-.price-card .pc-label{font-size:13.5px;font-weight:700;color:#D8C2A2;letter-spacing:.04em}
-.price-card .pc-price{font-family:var(--serif);font-size:30px;font-weight:900;color:#FFF6E6;letter-spacing:-.01em}
-.price-card .pc-price small{font-family:var(--sans);font-size:13.5px;font-weight:600;color:#C9B394;margin-left:2px}
-.price-card .pc-desc{font-size:14px;color:#C9B394;line-height:1.55}
-.price-card .pc-sale{display:inline-flex;align-self:flex-start;margin-top:4px;padding:4px 10px;border-radius:999px;background:var(--amber-2);color:#2C2118;font-size:12px;font-weight:800}
+/* ---------- 선택 가능한 요금제 카드 ---------- */
+.plan-grid{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+.plan-card{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) 32px;gap:4px 10px;align-items:start;
+  padding:22px 22px 20px;border-radius:20px;min-width:0;
+  background:rgba(255,248,236,.06);border:1.5px solid rgba(247,237,220,.16);
+  color:#F7EDDC;cursor:pointer;
+  transition:border-color .18s ease,background .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.plan-card:hover{border-color:rgba(247,237,220,.34)}
+.plan-card:active{transform:scale(.995)}
+.plan-card.recommended{background:linear-gradient(160deg,rgba(231,163,84,.16),rgba(231,163,84,.05));border-color:rgba(231,163,84,.46)}
+.plan-card.selected{
+  border-color:var(--amber-2);
+  background:linear-gradient(160deg,rgba(231,163,84,.30),rgba(231,163,84,.10));
+  box-shadow:0 0 0 3px rgba(231,163,84,.24),0 16px 34px rgba(0,0,0,.22);
+}
+.plan-card:has(.plan-radio:focus-visible){outline:2.5px solid var(--amber-2);outline-offset:3px}
+.plan-radio{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.plan-main{display:grid;gap:2px;min-width:0}
+.plan-name-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.plan-name{font-family:var(--serif);font-size:23px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:#FFF6E6}
+.plan-rec{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--amber-2);color:#2C2118;font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1.4}
+.plan-term{font-size:13.5px;font-weight:600;line-height:1.5;color:#C9B394}
+.plan-price-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:8px}
+.plan-was{font-size:16px;font-weight:600;color:#B9A587;font-variant-numeric:tabular-nums}
+.plan-was s{text-decoration:line-through;text-decoration-thickness:1.5px;text-decoration-color:rgba(231,163,84,.85)}
+.plan-arrow{font-size:17px;font-weight:800;color:var(--amber-2);line-height:1.2}
+.plan-now{display:inline-flex;align-items:baseline;gap:2px;font-weight:800;color:#FFE2B4;font-variant-numeric:tabular-nums}
+.plan-now .per{font-size:15px;font-weight:800;margin-right:2px}
+.plan-now .num{font-family:var(--serif);font-size:32px;font-weight:900;letter-spacing:-.01em;line-height:1.12;color:#FFF6E6}
+.plan-now .unit{font-size:15px;font-weight:700;margin-left:2px}
+.plan-normal{display:none}
+.plan-note{font-size:13px;font-weight:700;color:var(--amber-2)}
+.plan-check{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1.8px solid rgba(247,237,220,.34);background:transparent;color:transparent;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.plan-check svg{width:16px;height:16px}
+.plan-card.selected .plan-check{background:var(--amber-2);border-color:var(--amber-2);color:#2C2118;transform:scale(1.05)}
+.plan-feats{grid-column:1 / -1;display:grid;gap:6px;margin-top:12px;padding-top:12px;border-top:1px dashed rgba(247,237,220,.18)}
+.plan-feat{position:relative;padding-left:20px;font-size:14.5px;line-height:1.55;color:#DECBAB}
+.plan-feat::before{content:"\2713";position:absolute;left:0;top:0;font-size:13px;font-weight:800;color:var(--amber-2)}
+
+/* ---------- 스탑워치: 초기 런칭 혜택 카운트다운 ---------- */
+.promo-timer{
+  position:relative;margin-top:16px;padding:20px 20px 18px;border-radius:20px;text-align:center;
+  background:linear-gradient(160deg,rgba(231,163,84,.20),rgba(0,0,0,.28));
+  border:1.5px solid rgba(231,163,84,.55);
+  box-shadow:inset 0 0 0 1px rgba(255,241,220,.04);
+}
+.timer-top{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 10px}
+.timer-label{display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:800;color:#FFD9A0;letter-spacing:.01em}
+.timer-label svg{width:18px;height:18px}
+.timer-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--amber-2);color:#2C2118;font-size:12.5px;font-weight:800;line-height:1.4}
+.timer-clock{
+  display:flex;align-items:baseline;justify-content:center;margin-top:10px;
+  font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
+  font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1.05;letter-spacing:.01em;
+  color:#FFE2B4;text-shadow:0 0 22px rgba(255,190,110,.4);
+}
+.t-seg{display:inline-block;min-width:1.15em;text-align:center}
+.t-colon,.t-dot{display:inline-block;margin:0 2px;font-family:inherit;transform:translateY(-.06em)}
+.t-cs{font-size:.62em;min-width:1.25em;color:#FFC87F}
+.t-colon.blink{animation:colonBlink 1s steps(1,end) infinite}
+@keyframes colonBlink{0%,60%{opacity:1}61%,100%{opacity:.28}}
+.timer-warn{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(231,163,84,.38);font-size:15px;font-weight:700;line-height:1.6;color:#FFE7C2;overflow-wrap:anywhere}
+.timer-warn strong{color:#FFD08A;font-weight:800}
+.promo-over .plan-was,.promo-over .plan-arrow,.promo-over .plan-sale,.promo-over .promo-only{display:none}
+.promo-over .plan-normal{display:inline-flex}
+.promo-over .timer-badge{background:rgba(255,231,194,.2);color:#FFE7C2}
+.promo-over .timer-clock{color:#CDB08A;text-shadow:none}
+.promo-over .t-cs{color:#B99E7D}
 .price-note{position:relative;margin-top:26px;font-size:14px;color:#B9A587;display:flex;gap:8px;align-items:flex-start}
 .price-note svg{flex:none;width:17px;height:17px;margin-top:3px;color:var(--amber-2)}
+
+/* ---------- 신청서: 선택한 플랜 표시 ---------- */
+.form-plan{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:20px;padding:14px 16px;border-radius:16px;background:var(--amber-soft);border:1.5px solid rgba(194,115,42,.35)}
+.form-plan-info{min-width:0}
+.form-plan-label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--amber-deep)}
+.form-plan-name{margin-top:2px;font-family:var(--serif);font-size:18px;font-weight:700;line-height:1.35;color:var(--ink)}
+.form-plan-price{margin-top:2px;font-size:14px;font-weight:700;color:var(--amber-deep);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.form-plan-price s{color:var(--ink-3);font-weight:600;text-decoration:line-through;margin-right:4px}
+.form-plan-change{flex:none;min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid rgba(154,85,24,.35);background:#FFFDF9;color:var(--amber-deep);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.form-plan-change:hover{background:#fff}
 
 /* ---------- trust ---------- */
 .trust-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
@@ -335,7 +409,6 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
   .hero-visual{max-width:520px;margin-inline:auto;width:100%}
   .journey-grid{grid-template-columns:1fr;max-width:620px;margin-inline:auto}
   .why-grid{grid-template-columns:1fr;max-width:620px;margin-inline:auto}
-  .price-grid{grid-template-columns:1fr}
   .trust-grid{grid-template-columns:1fr}
   .reserve-grid{grid-template-columns:1fr;gap:34px}
   .nav a.navlink{display:none}
@@ -353,6 +426,13 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
   .wave-card{transform:translate(0,-2px) rotate(-.8deg)}
   .pricing{padding:36px 22px;border-radius:26px}
   .form-card{padding:26px 20px;border-radius:22px}
+  .plan-grid{grid-template-columns:1fr}
+  .plan-card{padding:18px 16px 16px;border-radius:18px}
+  .plan-name{font-size:21px}
+  .plan-now .num{font-size:30px}
+  .promo-timer{padding:16px 12px 14px;border-radius:18px}
+  .timer-warn{font-size:14px}
+  .form-plan{padding:13px 14px}
   .chips{grid-template-columns:1fr}
   .section{padding:64px 0}
   .sticky-cta{display:block}
@@ -391,7 +471,7 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="hero-badge"><span class="dot" aria-hidden="true"></span> 무료 파일럿 10가족 · 사전예약 50% 얼리버드</span>
+        <span class="hero-badge"><span class="dot" aria-hidden="true"></span> 무료 파일럿 10가족 · 초기 런칭 할인 진행 중</span>
         <h1 id="hero-title">사라지지 않는<br>부모님의 목소리,<br><em>가족만의 온기</em></h1>
         <p class="hero-sub">
           앱 설치도, 로그인도 필요 없습니다. 부모님은 정해진 시간에 걸려오는 <strong>전화 한 통</strong>만 받으면,
@@ -590,36 +670,107 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
     </div>
   </section>
 
-  <!-- ======================= PRICING PREVIEW ======================= -->
-  <section class="section" style="padding-top:0" aria-labelledby="price-title">
+  <!-- ======================= PRICING ======================= -->
+  <section class="section" id="pricing" style="padding-top:0" aria-labelledby="price-title">
     <div class="wrap">
       <div class="pricing reveal">
-        <span class="eyebrow">출시 예정 구성</span>
-        <h2 class="h2" id="price-title">가격은 이렇게 준비하고 있습니다</h2>
-        <p class="lead">지금은 <strong>결제가 없습니다.</strong> 무료 파일럿 10가족과 사전예약 얼리버드(50% 할인 예정)를 먼저 모시고 있습니다.</p>
+        <span class="eyebrow">출시 예정 요금제</span>
+        <h2 class="h2" id="price-title">우리 가족에게 맞는 요금제를<br>골라 주세요</h2>
+        <p class="lead">지금은 <strong>결제가 없습니다.</strong> 마음에 드는 플랜을 눌러 선택해 두시면 사전예약 신청서에 그대로 담깁니다.</p>
 
-        <div class="price-grid">
-          <div class="price-card hot">
-            <span class="pc-label">입문 선물팩 · 4주</span>
-            <span class="pc-price">99,000<small>원</small></span>
-            <span class="pc-sale">사전예약 얼리버드 50% 예정</span>
-            <p class="pc-desc">주 2회 전화 인터뷰 + PDF 자서전 + 음성 원본</p>
+        <div class="plan-grid" role="radiogroup" aria-labelledby="price-title">
+          <label class="plan-card" data-plan="free">
+            <input class="plan-radio" type="radio" name="ongi-plan" value="free">
+            <span class="plan-main">
+              <span class="plan-name-row"><span class="plan-name">무료</span></span>
+              <span class="plan-term">0원 · 진입 플랜</span>
+              <span class="plan-price-row">
+                <span class="plan-now"><span class="num">0</span><span class="unit">원</span></span>
+              </span>
+            </span>
+            <span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span class="plan-feats">
+              <span class="plan-feat">흑백사진 컬러 복원</span>
+              <span class="plan-feat">기념일/성묘 알림</span>
+              <span class="plan-feat">직접 녹음 보관</span>
+              <span class="plan-feat">AI 안부 전화 1회 체험</span>
+            </span>
+          </label>
+
+          <label class="plan-card" data-plan="monthly">
+            <input class="plan-radio" type="radio" name="ongi-plan" value="monthly">
+            <span class="plan-main">
+              <span class="plan-name-row"><span class="plan-name">월간 온기</span></span>
+              <span class="plan-term">1개월 구독</span>
+              <span class="plan-price-row">
+                <span class="plan-was"><span class="sr-only">정상가 </span><s>9,900원</s></span>
+                <span class="plan-arrow promo-only" aria-hidden="true">→</span>
+                <span class="plan-now plan-sale"><span class="sr-only">초기 할인가 </span><span class="per">월</span><span class="num">7,900</span><span class="unit">원</span></span>
+                <span class="plan-now plan-normal"><span class="per">월</span><span class="num">9,900</span><span class="unit">원</span></span>
+              </span>
+            </span>
+            <span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span class="plan-feats">
+              <span class="plan-feat">매주 AI 전화 기록</span>
+              <span class="plan-feat">AI 자서전 PDF</span>
+            </span>
+          </label>
+
+          <label class="plan-card recommended" data-plan="annual">
+            <input class="plan-radio" type="radio" name="ongi-plan" value="annual">
+            <span class="plan-main">
+              <span class="plan-name-row"><span class="plan-name">연간 효도패스</span><span class="plan-rec">추천</span></span>
+              <span class="plan-term">1년 구독</span>
+              <span class="plan-price-row">
+                <span class="plan-was"><span class="sr-only">정상가 </span><s>89,000원</s></span>
+                <span class="plan-arrow promo-only" aria-hidden="true">→</span>
+                <span class="plan-now plan-sale"><span class="sr-only">초기 할인가 </span><span class="per">연</span><span class="num">69,000</span><span class="unit">원</span></span>
+                <span class="plan-now plan-normal"><span class="per">연</span><span class="num">89,000</span><span class="unit">원</span></span>
+              </span>
+              <span class="plan-note promo-only">월 5,750원괴</span>
+            </span>
+            <span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span class="plan-feats">
+              <span class="plan-feat">1년 AI 정기 전화</span>
+              <span class="plan-feat">AI 자서전 + 실물 양장본 1권 포함</span>
+              <span class="plan-feat">목소리 보관</span>
+            </span>
+          </label>
+
+          <label class="plan-card" data-plan="lifetime">
+            <input class="plan-radio" type="radio" name="ongi-plan" value="lifetime">
+            <span class="plan-main">
+              <span class="plan-name-row"><span class="plan-name">평생 보관 패스</span></span>
+              <span class="plan-term">1회 결제 · 영구 보관</span>
+              <span class="plan-price-row">
+                <span class="plan-was"><span class="sr-only">정상가 </span><s>239,000원</s></span>
+                <span class="plan-arrow promo-only" aria-hidden="true">→</span>
+                <span class="plan-now plan-sale"><span class="sr-only">초기 할인가 </span><span class="num">199,000</span><span class="unit">원</span></span>
+                <span class="plan-now plan-normal"><span class="num">239,000</span><span class="unit">원</span></span>
+              </span>
+            </span>
+            <span class="plan-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span class="plan-feats">
+              <span class="plan-feat">평생 아카이브 영구 보관</span>
+              <span class="plan-feat">사후 목소리 대화</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="promo-timer" id="promoTimer" role="timer" aria-live="off" aria-label="초기 런칭 혜택 종료까지 남은 시간">
+          <div class="timer-top">
+            <span class="timer-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3"/></svg><span id="timerTitle">초기 런칭 혜택 종료까지</span></span>
+            <span class="timer-badge" id="timerBadge">한정 할인</span>
           </div>
-          <div class="price-card">
-            <span class="pc-label">실물 양장본 추가</span>
-            <span class="pc-price">+39,000<small>원</small></span>
-            <p class="pc-desc">인쇄 제본 1권 배송 · 추가 주문 가능</p>
+          <div class="timer-clock" aria-hidden="true">
+            <span class="t-seg" id="tMin">59</span><span class="t-colon blink">:</span><span class="t-seg" id="tSec">59</span><span class="t-dot">.</span><span class="t-seg t-cs" id="tCs">00</span>
           </div>
-          <div class="price-card">
-            <span class="pc-label">월 아카이브 구독</span>
-            <span class="pc-price">19,900<small>원 / 월</small></span>
-            <p class="pc-desc">가족 녹음·사진 영구 보관 + 기념일·성묘 알림</p>
-          </div>
+          <p class="timer-warn" id="timerWarn">시간이 지나면 정상가(<strong>월 9,900원 · 연 89,000원 · 평생 239,000원</strong>)로 자동 인상됩니다</p>
         </div>
 
         <p class="price-note">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-          <span>기본 1년 보관 후, 월 구독을 유지하시면 평생 영구 보관됩니다. 지금 신청은 모두 <strong>무료</strong>이며 어떤 결제도 진행하지 않습니다.</span>
+          <span>표시된 금액은 정식 출시 때의 요금제입니다. 지금 신청은 모두 <strong>무료</strong>이며 어떤 결제도 진행하지 않고, 고른 플랜은 사전예약 신청서에 함께 담깁니다.</span>
         </p>
       </div>
     </div>
@@ -688,7 +839,7 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
       <div class="reserve-copy reveal">
         <span class="eyebrow">무료 사전예약</span>
         <h2 class="h2" id="reserve-title">무료 파일럿 10가족,<br>지금 신청받습니다</h2>
-        <p class="lead">신청해 주시면 <strong>무료 파일럿 가족 선정</strong>과 <strong>사전예약 50% 얼리버드</strong> 오픈 소식을 가장 먼저 연락드립니다.</p>
+        <p class="lead">신청해 주시면 <strong>무료 파일럿 가족 선정</strong>과 <strong>초기 런칭 할인 요금제</strong> 오픈 소식을 가장 먼저 연락드립니다.</p>
         <ul class="reserve-benefits">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg><span>지금은 <b>결제 없음</b> — 신청·연락 모두 무료</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l2.5 2.5L16 9"/></svg><span>부모님께는 <b>전화만</b> — 앱 설치·로그인 없음</span></li>
@@ -702,6 +853,16 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
         <p class="form-desc">30초면 충분합니다. 아래 정보만 남겨주세요.</p>
 
         <form id="reserveForm" novalidate>
+          <div class="form-plan" id="formPlan" aria-live="polite">
+            <div class="form-plan-info">
+              <span class="form-plan-label" id="formPlanLabel">선택한 플랜 · 초기 할인가</span>
+              <div class="form-plan-name" id="formPlanName">연간 효도패스</div>
+              <div class="form-plan-price" id="formPlanPrice"><s>연 89,000원</s>→ 연 69,000원</div>
+            </div>
+            <a class="form-plan-change" href="#pricing">플랜 바꾸기</a>
+          </div>
+          <input type="hidden" name="plan" id="f-plan" value="annual">
+
           <div class="field">
             <label class="lbl" for="f-name">신청자 성함<span class="req" aria-hidden="true">*</span></label>
             <input type="text" id="f-name" name="name" autocomplete="name" placeholder="예) 김하늘" maxlength="60" required>
@@ -752,7 +913,7 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
           <p class="form-msg" id="formMsg" role="alert" aria-live="polite"></p>
 
           <button type="submit" class="btn btn-amber btn-submit" id="submitBtn">무료 사전예약 신청하기</button>
-          <p class="form-foot">지금은 결제가 없습니다 · 신청 후 무료 파일럿 / 얼리버드 순서대로 연락드립니다</p>
+          <p class="form-foot">지금은 결제가 없습니다 · 신청 후 무료 파일럿 / 초기 런칭 할인 순서대로 연락드립니다</p>
         </form>
 
         <div class="success" id="successPanel" role="status" aria-live="polite">
@@ -760,7 +921,7 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
           </div>
           <h3 id="successTitle">사전예약이 접수되었습니다</h3>
-          <p id="successBody">무료 파일럿 가족 선정 및 얼리버드 오픈 소식을 입력하신 연락처로 가장 먼저 안내드리겠습니다.</p>
+          <p id="successBody">무료 파일럿 가족 선정 및 초기 런칭 할인 요금제 소식을 입력하신 연락처로 가장 먼저 안내드리겠습니다.</p>
           <button type="button" class="again" id="againBtn">다른 분도 신청하기</button>
         </div>
       </div>
@@ -785,7 +946,11 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
         </details>
         <details class="faq reveal">
           <summary>지금 돈을 내나요?</summary>
-          <div class="faq-a">아니요. 지금은 무료 사전예약(무료 파일럿 10가족 · 사전예약 50% 얼리버드 안내)만 받고 있으며, 결제 모듈은 없습니다. 결제는 정식 오픈 이후에만 진행됩니다.</div>
+          <div class="faq-a">아니요. 지금은 무료 사전예약(무료 파일럿 10가족 · 초기 런칭 할인 안내)만 받고 있으며, 결제 모듈은 없습니다. 결제는 정식 오픈 이후에만 진행됩니다.</div>
+        </details>
+        <details class="faq reveal">
+          <summary>요금제는 어떻게 되나요?</summary>
+          <div class="faq-a">무료(0원) · 월간 온기(초기 할인가 월 7,900원, 정상가 9,900원) · 연간 효도패스(초기 할인가 연 69,000원, 정상가 89,000원 · 추천) · 평생 보관 패스(초기 할인가 199,000원, 정상가 239,000원) 네 가지입니다. 초기 런칭 혜택이 끝나면 정상가로 자동 인상되며, 지금은 어떤 결제도 없습니다. 위 요금제에서 고른 플랜이 사전예약 신청서에 함께 담깁니다.</div>
         </details>
         <details class="faq reveal">
           <summary>목소리와 사진은 안전하게 보관되나요?</summary>
@@ -793,7 +958,7 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
         </details>
         <details class="faq reveal">
           <summary>언제 시작하나요?</summary>
-          <div class="faq-a">무료 파일럿 10가족을 먼저 모시고 순차적으로 연락드립니다. 사전예약을 남겨주시면 얼리버드 오픈 소식을 가장 먼저 전해드립니다.</div>
+          <div class="faq-a">무료 파일럿 10가족을 먼저 모시고 순차적으로 연락드립니다. 사전예약을 남겨주시면 초기 런칭 할인 요금제 오픈 소식을 가장 먼저 전해드립니다.</div>
         </details>
       </div>
     </div>
@@ -861,6 +1026,129 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
+  // ===== 요금제 선택 + 스탑워치 (초기 런칭 혜택 · 59:59.00 · 0.01초 단위) =====
+  var PROMO_KEY = 'ongi.promo.deadline';
+  var PROMO_START_MS = (59 * 60 + 59) * 1000;
+  var PLANS = {
+    free:     { name: '무료', term: '0원 · 진입 플랜', was: 0, sale: 0, normal: 0, per: '' },
+    monthly:  { name: '월간 온기', term: '1개월 구독', was: 9900, sale: 7900, normal: 9900, per: '월' },
+    annual:   { name: '연간 효도패스', term: '1년 구독', was: 89000, sale: 69000, normal: 89000, per: '연' },
+    lifetime: { name: '평생 보관 패스', term: '1회 결제 · 영구 보관', was: 239000, sale: 199000, normal: 239000, per: '' }
+  };
+  var selectedPlan = 'annual';
+  var promoActive = true;
+  var planRadios = document.querySelectorAll('.plan-radio');
+  var pricingPanel = document.querySelector('.pricing');
+  var formPlanName = document.getElementById('formPlanName');
+  var formPlanPrice = document.getElementById('formPlanPrice');
+  var formPlanLabel = document.getElementById('formPlanLabel');
+  var formPlanInput = document.getElementById('f-plan');
+
+  function fmtNum(n) { return Number(n).toLocaleString('ko-KR'); }
+  function planPriceText(id) {
+    var p = PLANS[id];
+    var n = promoActive ? p.sale : p.normal;
+    return (p.per ? p.per + ' ' : '') + fmtNum(n) + '원';
+  }
+  function planNormalText(id) {
+    var p = PLANS[id];
+    return (p.per ? p.per + ' ' : '') + fmtNum(p.normal) + '원';
+  }
+  function syncPlanUI() {
+    Array.prototype.forEach.call(planRadios, function (r) {
+      var on = r.value === selectedPlan;
+      r.checked = on;
+      var card = r.closest('.plan-card');
+      if (card) card.classList.toggle('selected', on);
+    });
+    var p = PLANS[selectedPlan];
+    if (formPlanName) formPlanName.textContent = p.name;
+    if (formPlanLabel) formPlanLabel.textContent = (promoActive && p.was > 0) ? '선택한 플랜 · 초기 할인가' : '선택한 플랜';
+    if (formPlanPrice) {
+      if (promoActive && p.was > 0) {
+        formPlanPrice.innerHTML = '<s>' + planNormalText(selectedPlan) + '</s>→ ' + planPriceText(selectedPlan);
+      } else {
+        formPlanPrice.textContent = planPriceText(selectedPlan);
+      }
+    }
+    if (formPlanInput) formPlanInput.value = selectedPlan;
+  }
+  Array.prototype.forEach.call(planRadios, function (r) {
+    r.addEventListener('change', function () {
+      if (!r.checked) return;
+      selectedPlan = r.value;
+      syncPlanUI();
+    });
+  });
+  syncPlanUI();
+
+  var promoTimerEl = document.getElementById('promoTimer');
+  var tMin = document.getElementById('tMin'), tSec = document.getElementById('tSec'), tCs = document.getElementById('tCs');
+  var promoDeadline = 0, promoLastSr = '';
+
+  function promoAriaText(text) {
+    if (promoLastSr === text) return;
+    promoLastSr = text;
+    if (promoTimerEl) promoTimerEl.setAttribute('aria-label', text);
+  }
+  function renderPromoClock(remainMs) {
+    var totalCs = Math.max(0, Math.ceil(remainMs / 10));
+    var mm = Math.floor(totalCs / 6000);
+    var ss = Math.floor((totalCs % 6000) / 100);
+    var cs = totalCs % 100;
+    var mTxt = String(mm).padStart(2, '0');
+    var sTxt = String(ss).padStart(2, '0');
+    var cTxt = String(cs).padStart(2, '0');
+    if (tMin && tMin.textContent !== mTxt) tMin.textContent = mTxt;
+    if (tSec && tSec.textContent !== sTxt) tSec.textContent = sTxt;
+    if (tCs && tCs.textContent !== cTxt) tCs.textContent = cTxt;
+    promoAriaText('초기 런칭 혜택 종료까지 ' + mm + '분 ' + ss + '초 남음');
+  }
+  function applyPromoState() {
+    if (pricingPanel) pricingPanel.classList.toggle('promo-over', !promoActive);
+    var title = document.getElementById('timerTitle');
+    var badge = document.getElementById('timerBadge');
+    var warn = document.getElementById('timerWarn');
+    if (title) title.textContent = promoActive ? '초기 런칭 혜택 종료까지' : '초기 런칭 혜택이 종료되었어요';
+    if (badge) badge.textContent = promoActive ? '한정 할인' : '정상가 적용';
+    if (warn) {
+      warn.innerHTML = promoActive
+        ? '시간이 지나면 정상가(<strong>월 9,900원 · 연 89,000원 · 평생 239,000원</strong>)로 자동 인상됩니다'
+        : '지금은 정상가(<strong>월 9,900원 · 연 89,000원 · 평생 239,000원</strong>)가 적용됩니다';
+    }
+    syncPlanUI();
+  }
+  function promoTick() {
+    var remain = promoDeadline - Date.now();
+    if (remain <= 0) {
+      promoActive = false;
+      renderPromoClock(0);
+      promoAriaText('초기 런칭 혜택이 종료되었습니다');
+      applyPromoState();
+      return;
+    }
+    renderPromoClock(remain);
+    requestAnimationFrame(promoTick);
+  }
+  (function initPromoTimer() {
+    var dl = 0;
+    try { dl = Number(sessionStorage.getItem(PROMO_KEY)) || 0; } catch (e) { dl = 0; }
+    if (!dl || !isFinite(dl)) {
+      dl = Date.now() + PROMO_START_MS;
+      try { sessionStorage.setItem(PROMO_KEY, String(dl)); } catch (e) {}
+    }
+    promoDeadline = dl;
+    promoActive = dl > Date.now();
+    applyPromoState();
+    if (promoActive) {
+      renderPromoClock(promoDeadline - Date.now());
+      requestAnimationFrame(promoTick);
+    } else {
+      renderPromoClock(0);
+      promoAriaText('초기 런칭 혜택이 종료되었습니다');
+    }
+  })();
+
   // form
   var form = document.getElementById('reserveForm');
   var msg = document.getElementById('formMsg');
@@ -914,6 +1202,9 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
       contact: contact,
       interest: interestEl.value,
       note: form.elements.note.value.trim(),
+      plan: selectedPlan,
+      plan_name: PLANS[selectedPlan].name,
+      plan_price: promoActive ? PLANS[selectedPlan].sale : PLANS[selectedPlan].normal,
       source: (function () {
         var p = new URLSearchParams(location.search);
         return (p.get('utm_source') ? 'landing:' + p.get('utm_source') : 'landing:ongi-web');
@@ -939,7 +1230,7 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
       if (ok) {
         form.classList.add('hide');
         successTitle.textContent = payload.name + '님, 사전예약이 접수되었습니다';
-        successBody.textContent = '무료 파일럿 10가족 선정과 사전예약 50% 얼리버드 소식을 입력하신 연락처(' + payload.contact + ')로 가장 먼저 안내드리겠습니다.';
+        successBody.textContent = '무료 파일럿 10가족 선정과 초기 런칭 할인 요금제 소식을 입력하신 연락처(' + payload.contact + ')로 가장 먼저 안내드리겠습니다. 선택한 플랜은 ' + payload.plan_name + ' · ' + planPriceText(payload.plan) + '입니다.';
         successPanel.classList.add('show');
         successPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
@@ -963,6 +1254,7 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
 
   againBtn.addEventListener('click', function () {
     form.reset();
+    syncPlanUI();
     form.classList.remove('hide');
     successPanel.classList.remove('show');
     btn.disabled = false;
