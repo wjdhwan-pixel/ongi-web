@@ -254,7 +254,7 @@ p{margin:0}
 .plan-feat{position:relative;padding-left:20px;font-size:14.5px;line-height:1.55;color:#DECBAB}
 .plan-feat::before{content:"\2713";position:absolute;left:0;top:0;font-size:13px;font-weight:800;color:var(--amber-2)}
 
-/* ---------- 스탑워치: 초기 런칭 혜택 카운트다운 ---------- */
+/* ---------- 런칭 특가 카운트다운 (30일 · 0.01초 단위) ---------- */
 .promo-timer{
   position:relative;margin-top:16px;padding:20px 20px 18px;border-radius:20px;text-align:center;
   background:linear-gradient(160deg,rgba(231,163,84,.20),rgba(0,0,0,.28));
@@ -269,12 +269,14 @@ p{margin:0}
   display:flex;align-items:baseline;justify-content:center;margin-top:10px;
   font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;
-  font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1.05;letter-spacing:.01em;
+  font-size:clamp(24px,7.4vw,56px);font-weight:800;line-height:1.05;letter-spacing:0;
   color:#FFE2B4;text-shadow:0 0 22px rgba(255,190,110,.4);
+  white-space:nowrap;
 }
-.t-seg{display:inline-block;min-width:1.15em;text-align:center}
-.t-colon,.t-dot{display:inline-block;margin:0 2px;font-family:inherit;transform:translateY(-.06em)}
-.t-cs{font-size:.62em;min-width:1.25em;color:#FFC87F}
+.t-seg{display:inline-block;min-width:1.1em;text-align:center}
+.t-unit{display:inline-block;font-size:.42em;font-weight:800;margin:0 .2em 0 .05em;transform:translateY(-.08em);color:#FFD9A0}
+.t-colon,.t-dot{display:inline-block;margin:0 1px;font-family:inherit;transform:translateY(-.06em)}
+.t-cs{font-size:.62em;min-width:1.2em;color:#FFC87F}
 .t-colon.blink{animation:colonBlink 1s steps(1,end) infinite}
 @keyframes colonBlink{0%,60%{opacity:1}61%,100%{opacity:.28}}
 .timer-warn{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(231,163,84,.38);font-size:15px;font-weight:700;line-height:1.6;color:#FFE7C2;overflow-wrap:anywhere}
@@ -282,6 +284,8 @@ p{margin:0}
 .promo-over .plan-was,.promo-over .plan-arrow,.promo-over .plan-sale,.promo-over .promo-only{display:none}
 .promo-over .plan-normal{display:inline-flex}
 .promo-over .timer-badge{background:rgba(255,231,194,.2);color:#FFE7C2}
+.pricing.unlock-flash{animation:unlockFlash 1.2s ease}
+@keyframes unlockFlash{0%{box-shadow:0 0 0 0 rgba(231,163,84,.85)}100%{box-shadow:0 0 0 16px rgba(231,163,84,0)}}
 .promo-over .timer-clock{color:#CDB08A;text-shadow:none}
 .promo-over .t-cs{color:#B99E7D}
 .price-note{position:relative;margin-top:26px;font-size:14px;color:#B9A587;display:flex;gap:8px;align-items:flex-start}
@@ -477,6 +481,129 @@ details.faq .faq-a{padding:0 0 22px;color:var(--ink-2);font-size:15.3px;line-hei
 .foot-link:hover{color:var(--amber-deep)}
 body.no-scroll{overflow:hidden}
 
+/* ---------- 마음을 담은 한마디 (스크롤 페이드인) ---------- */
+.letter{position:relative;padding:88px 0;background:linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);border-top:1px solid var(--line);overflow:hidden}
+.letter::before{content:"";position:absolute;left:50%;top:-130px;width:560px;height:360px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(231,163,84,.26),rgba(231,163,84,0));pointer-events:none}
+.letter-in{position:relative;max-width:780px;margin:0 auto;text-align:center}
+.letter-flame{width:30px;height:40px;margin:0 auto 20px;display:block;color:var(--amber)}
+.letter-line{font-family:var(--serif);font-size:clamp(20px,2.7vw,29px);font-weight:600;line-height:1.62;letter-spacing:-.01em;color:var(--ink)}
+.letter-line + .letter-line{margin-top:8px}
+.letter-line em{font-style:normal;color:var(--amber-deep)}
+.letter-sub{margin-top:20px;font-size:clamp(15px,1.5vw,17px);line-height:1.85;color:var(--ink-2)}
+.letter-sign{margin-top:24px;font-family:var(--serif);font-size:14px;color:var(--ink-3);letter-spacing:.04em}
+
+/* ---------- 40~50대 자녀 활용 시나리오 (실제 후기 아님) ---------- */
+.case-note{
+  display:table;margin:0 auto 24px;padding:9px 18px;border-radius:999px;text-align:center;
+  background:var(--amber-soft);border:1px solid rgba(194,115,42,.32);
+  font-size:13.5px;font-weight:800;color:var(--amber-deep);line-height:1.5;
+}
+.case-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.case-card{
+  display:flex;flex-direction:column;gap:10px;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px 26px 24px;box-shadow:var(--shadow-sm);
+}
+.case-tag{
+  display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;
+  background:var(--cream-2);border:1px solid var(--line);
+  font-size:12.5px;font-weight:800;color:var(--amber-deep);letter-spacing:.01em;
+}
+.case-card h3{font-size:20px;font-weight:700;line-height:1.42}
+.case-card p{font-size:15px;color:var(--ink-2);line-height:1.65}
+.case-how{margin:2px 0 0;padding:12px 0 0;border-top:1px dashed var(--line-strong);list-style:none;display:grid;gap:6px}
+.case-how li{position:relative;padding-left:17px;font-size:14px;line-height:1.58;color:var(--ink-2)}
+.case-how li::before{content:"\2713";position:absolute;left:0;top:0;font-size:12px;font-weight:800;color:var(--amber)}
+
+/* ---------- 온기 미리보기: 잠금 · AI 안부 전화 예약 · 동영상/녹음본 첨부 ---------- */
+.preview{background:linear-gradient(180deg,var(--cream-2) 0%,var(--cream) 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.pv-lock{
+  display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;overflow:hidden;
+  background:var(--ink);color:#F7EDDC;border-radius:28px;box-shadow:var(--shadow);
+}
+.pv-lock-visual{
+  position:relative;display:flex;flex-direction:column;justify-content:center;gap:10px;
+  min-height:232px;padding:28px 30px;border-right:1px solid rgba(247,237,220,.12);
+}
+.pv-lock-visual::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(80% 90% at 18% 20%, rgba(231,163,84,.32), rgba(231,163,84,0) 65%);
+}
+.pv-lock-who{position:relative;font-size:13px;font-weight:700;color:#E6B673;letter-spacing:.02em}
+.pv-lock-title{position:relative;font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);font-weight:700;color:#FFF3DF;line-height:1.35}
+.pv-lock-waves{position:relative;margin-top:8px}
+.pv-lock-wave{position:relative;display:flex;align-items:center;gap:3px;height:58px}
+.pv-lock-wave span{flex:1 1 0;border-radius:99px;background:#E7A354;height:var(--h,40%);filter:blur(1.8px);opacity:.6}
+.pv-lock-wave::after{content:"";position:absolute;inset:-6px -2px;border-radius:14px;background:rgba(44,33,24,.34)}
+.pv-lock-badge{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:999px;
+  background:rgba(20,12,6,.86);border:1.5px solid rgba(231,163,84,.7);color:#FFE2B4;
+  font-size:15px;font-weight:800;white-space:nowrap;box-shadow:0 10px 24px rgba(0,0,0,.4);
+}
+.pv-lock-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:30px 30px 28px}
+.pv-lock-copy h3{font-size:clamp(21px,2.3vw,27px);font-weight:700;line-height:1.4;color:#FFF3DF}
+.pv-lock-copy p{font-size:14.8px;line-height:1.68;color:#CDB89A}
+.pv-lock-copy .btn{margin-top:8px;white-space:normal;text-align:center}
+.pv-pill{
+  display:inline-flex;align-self:flex-start;padding:4px 12px;border-radius:999px;
+  background:var(--amber-soft);border:1px solid rgba(194,115,42,.3);
+  font-size:12.5px;font-weight:800;color:var(--amber-deep);line-height:1.5;
+}
+.pv-lock .pv-pill{background:rgba(231,163,84,.16);border-color:rgba(231,163,84,.42);color:#FFD9A0}
+.pv-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.pv-card{
+  display:flex;flex-direction:column;gap:10px;min-width:0;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 26px 26px;box-shadow:var(--shadow-sm);
+}
+.pv-card h3{font-size:21px;font-weight:700;line-height:1.4}
+.pv-desc{font-size:14.8px;color:var(--ink-2);line-height:1.65}
+.pv-card .field{margin-top:14px}
+.pv-card .field label.lbl{font-size:13.5px;margin-bottom:6px}
+.pv-field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pv-card select{
+  width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+  background:#FFFDF9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238B7763' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;
+  border:1.5px solid var(--line-strong);border-radius:14px;padding:13px 38px 13px 14px;
+  outline:none;-webkit-appearance:none;appearance:none;
+}
+.pv-card select:focus{border-color:var(--amber);box-shadow:0 0 0 4px rgba(194,115,42,.14)}
+.pv-submit{width:100%;margin-top:14px;white-space:normal}
+.pv-note{font-size:12.5px;color:var(--ink-3);line-height:1.55}
+.pv-booking{margin-top:2px;padding:18px 18px 16px;border-radius:18px;background:var(--amber-soft);border:1.5px solid rgba(194,115,42,.42)}
+.pv-booking-badge{display:inline-flex;padding:3px 10px;border-radius:999px;background:var(--ink);color:#FFEBCF;font-size:11.5px;font-weight:800;line-height:1.5}
+.pv-booking strong{display:block;margin-top:8px;font-family:var(--serif);font-size:20px;font-weight:700;line-height:1.42;color:var(--ink);overflow-wrap:anywhere}
+.pv-booking p{margin-top:4px;font-size:13.8px;line-height:1.62;color:var(--ink-2)}
+.pv-again{
+  display:inline-flex;align-items:center;justify-content:center;margin-top:10px;min-height:44px;padding:0 14px;
+  border-radius:12px;border:1.5px solid rgba(154,85,24,.35);background:#FFFDF9;color:var(--amber-deep);
+  font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;
+}
+.pv-drop{
+  position:relative;display:flex;align-items:center;gap:12px;min-height:74px;margin-top:2px;padding:13px 14px;
+  border-radius:16px;border:1.6px dashed var(--line-strong);background:var(--cream);cursor:pointer;
+  transition:border-color .18s ease,background .18s ease;
+}
+.pv-drop:hover,.pv-drop.drag{border-color:var(--amber);background:var(--amber-soft)}
+.pv-drop:focus-within{outline:2px solid var(--amber);outline-offset:2px}
+.pv-drop-ico{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:var(--ink);color:#FFE7C2}
+.pv-drop-ico svg{width:22px;height:22px}
+.pv-drop-text{display:grid;gap:2px;min-width:0}
+.pv-drop-text strong{font-size:15px;color:var(--ink)}
+.pv-drop-text span{font-size:12.5px;color:var(--ink-3)}
+.pv-drop input[type="file"]{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0;opacity:0}
+.pv-msg{margin:0;font-size:13px;font-weight:700;color:#B33A2B;min-height:0}
+.pv-msg:empty{display:none}
+.pv-file{margin-top:2px;padding:12px 13px;border-radius:14px;background:var(--cream-2);border:1px solid var(--line);display:grid;gap:8px}
+.pv-file[hidden]{display:none}
+.pv-file-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pv-file-name{min-width:0;font-size:13px;font-weight:700;color:var(--ink-2);overflow-wrap:anywhere}
+.pv-file-meta{flex:none;font-size:12px;font-weight:700;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.pv-file-badge{display:inline-flex;align-self:flex-start;padding:3px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber-deep);font-size:11.5px;font-weight:800;line-height:1.5}
+.pv-file video{display:block;width:100%;max-height:220px;border-radius:10px;background:#1A0F08}
+.pv-file audio{display:block;width:100%;height:40px}
+
 /* ---------- responsive ---------- */
 @media (max-width:980px){
   .hero-grid{grid-template-columns:1fr;gap:44px}
@@ -487,6 +614,9 @@ body.no-scroll{overflow:hidden}
   .reserve-grid{grid-template-columns:1fr;gap:34px}
   .nav a.navlink{display:none}
   .section{padding:76px 0}
+  .pv-lock{grid-template-columns:1fr}
+  .pv-lock-visual{border-right:0;border-bottom:1px solid rgba(247,237,220,.12)}
+  .pv-grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   body{font-size:16px}
@@ -517,6 +647,12 @@ body.no-scroll{overflow:hidden}
   .m-title{font-size:21px}
   .refund-badge{padding:14px 14px 10px;border-radius:16px}
   .refund-notice{padding:13px 13px 6px}
+  .case-grid{grid-template-columns:1fr}
+  .case-card{padding:22px 20px 20px}
+  .pv-lock-visual,.pv-lock-copy{padding:22px 20px}
+  .pv-lock-badge{font-size:14px;padding:9px 15px}
+  .pv-card{padding:22px 20px 20px}
+  .pv-field-row{grid-template-columns:1fr 1fr}
 }
 </style>
 <script>document.documentElement.classList.add('js-reveal');</script>
@@ -537,6 +673,7 @@ body.no-scroll{overflow:hidden}
     <nav class="nav" aria-label="주요 메뉴">
       <a class="navlink" href="#why">왜 필요할까</a>
       <a class="navlink" href="#journey">3단계 가치</a>
+      <a class="navlink" href="#preview">미리보기</a>
       <a class="navlink" href="#trust">보안 약속</a>
       <a class="navlink" href="#faq">자주 묻는 질문</a>
       <a class="btn btn-primary btn-sm" href="#reserve">무료 사전예약</a>
@@ -692,6 +829,17 @@ body.no-scroll{overflow:hidden}
     </div>
   </section>
 
+  <!-- ======================= 마음을 담은 한마디 ======================= -->
+  <section class="letter" aria-label="부모님의 오늘을 미리 담아두는 마음">
+    <div class="wrap letter-in">
+      <svg class="letter-flame reveal" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c2.6 3.4 4.4 6 4.4 8.6 0 2.5-1.9 4.4-4.4 4.4s-4.4-1.9-4.4-4.4C11.6 8 13.4 5.4 16 2z" fill="currentColor"/><rect x="11" y="16" width="10" height="13" rx="2.2" fill="currentColor" opacity=".5"/></svg>
+      <p class="letter-line reveal">시간은 우리를 기다려 주지 않습니다.</p>
+      <p class="letter-line reveal" style="transition-delay:.15s">훗날의 그리움이 아쉬움으로 남지 않도록,<br>부모님과 마주한 오늘의 목소리와 웃는 얼굴을<br><em>미리 기록</em>해 두세요.</p>
+      <p class="letter-sub reveal" style="transition-delay:.3s">건강하실 때 남긴 따뜻한 한마디가,<br>언젠가 가족을 지켜주는 가장 소중한 기억이 됩니다.</p>
+      <p class="letter-sign reveal" style="transition-delay:.42s">— 온기 ONGI —</p>
+    </div>
+  </section>
+
   <!-- ======================= 3 PHASES ======================= -->
   <section class="section" id="journey" aria-labelledby="journey-title">
     <div class="wrap">
@@ -707,7 +855,7 @@ body.no-scroll{overflow:hidden}
             <span class="phase-step" aria-hidden="true">01</span>
             <span class="phase-tag amber">입문 · 지금 시작</span>
           </div>
-          <h3>옛날 사진 컬러 복원 &amp;<br>인생 썰 자서전 · 영상</h3>
+          <h3>옛날 사진 컬러 복원 &amp;<br>부모님 추억 자서전 · 영상</h3>
           <p class="phase-sub">전화 한 통이면 시작되는 입구</p>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16l4.5-5 3.5 3.5L16 10l4 6"/><circle cx="8" cy="7" r="2"/><rect x="2.5" y="4" width="19" height="16" rx="2.5"/></svg><span>흑백·옛날 사진을 <b>컬러로 복원</b>하고, 짧은 <b>움직이는 AI 영상</b>으로</span></li>
@@ -744,6 +892,176 @@ body.no-scroll{overflow:hidden}
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21c-4.5-3.4-8-6.6-8-11a5 5 0 0 1 8-3.9A5 5 0 0 1 20 10c0 4.4-3.5 7.6-8 11z"/></svg><span>한 분만 남으신 경우 — <b>환갑 · 칠순 · 팔순 효도 잔치 · 영상편지</b> 예약 패키지</span></li>
           </ul>
           <div class="phase-foot"><p class="phase-out"><b>확장</b> · 사후 추모 &amp; 남은 가족 케어</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 40~50대 자녀 활용 시나리오 (실제 후기 아님) ======================= -->
+  <section class="section" id="cases" aria-labelledby="cases-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">활용 시나리오</span>
+        <h2 class="h2" id="cases-title">40~50대 자녀가 이렇게 활용해요</h2>
+        <p class="lead">부모님 곁에 자주 못 가는 날에도, 온기는 전화 한 통과 폰 속 기록으로 이어집니다.</p>
+        <p class="case-note" role="note">실제 이용 후기가 아닌 서비스 활용 예시 시나리오입니다</p>
+      </div>
+      <div class="case-grid">
+        <article class="case-card reveal">
+          <span class="case-tag">40대 · 지방 근무 직장인</span>
+          <h3>주말에만 내려가는 40대 아들</h3>
+          <p>부모님과 떨어져 살아 전화를 자주 못 드립니다. AI 안부 전화를 일요일 오후 3시로 예약해 두고, 걸려온 통화의 녹음과 녹취를 앱에서 확인하는 식으로 챙깁니다.</p>
+          <ul class="case-how">
+            <li>AI 부모님 안부 전화를 매주 일요일 오후 3시로 예약</li>
+            <li>통화 1시간 전 알림을 받고, 그 주에 물어볼 질문을 미리 담아 두기</li>
+            <li>통화가 끝나면 어머니의 목소리와 녹취로 한 주 근황 챙기기</li>
+          </ul>
+        </article>
+        <article class="case-card reveal">
+          <span class="case-tag">50대 · 형제 셋 맏딸</span>
+          <h3>형제 셋이 나눠 챙기던 부모님 안부</h3>
+          <p>전화는 큰딸이, 병원 일정은 둘째가, 제사는 막내가 맡아서 각자 기억이 달랐습니다. 부모님의 생신·기일·성묘일을 한곳에 기록해 두고 가족과 함께 봅니다.</p>
+          <ul class="case-how">
+            <li>생신·기일(제삿날)·산소·납골당 위치와 마지막 성묘일 기록</li>
+            <li>D-7 · D-1 알림으로 잊지 않도록 먼저 챙기기</li>
+            <li>초대한 가족과 같은 기록을 함께 보기</li>
+          </ul>
+        </article>
+        <article class="case-card reveal">
+          <span class="case-tag">40대 · 옛 사진 정리</span>
+          <h3>장롱 속 흑백사진을 꺼내 들며</h3>
+          <p>명절에 어머니와 앨범을 넘기다가 넣어 둔 그대로인 흑백사진을 찾았습니다. 사진을 컬러로 복원하고 짧은 영상으로 만들어 부모님께 함께 보여드립니다.</p>
+          <ul class="case-how">
+            <li>흑백·옛날 사진을 컬러로 복원해 비교해 보기</li>
+            <li>그 시절 사진을 짧은 움직이는 영상으로 만들기</li>
+            <li>사진 속 이야기를 AI 안부 전화로 들려 받아 자서전에 남기기</li>
+          </ul>
+        </article>
+        <article class="case-card reveal">
+          <span class="case-tag">50대 · 폰 속 기록 정리</span>
+          <h3>폰에만 쌓여 있던 부모님의 얼굴과 목소리</h3>
+          <p>몇 년치 동영상과 통화 녹음이 갤러리 깊숙이 흩어져 있었습니다. AI 전화를 걸지 않아도, 자녀 폰에 있는 부모님 동영상과 통화 녹음본을 직접 첨부해 목소리와 얼굴을 한곳에 모아 둡니다.</p>
+          <ul class="case-how">
+            <li>부모님 동영상(MP4·MOV)을 첨부해 얼굴과 표정 보관</li>
+            <li>통화 녹음본(M4A·MP3·WAV)을 첨부해 목소리 보관</li>
+            <li>사후 목소리 대화 등 오래 남는 추억으로 이어 가기</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= 온기 미리보기: 잠금 · AI 전화 · 첨부 ======================= -->
+  <section class="section preview" id="preview" aria-labelledby="preview-title">
+    <div class="wrap">
+      <div class="section-head center reveal">
+        <span class="eyebrow">온기 미리보기</span>
+        <h2 class="h2" id="preview-title">부모님 추억, 이렇게 모아 드립니다</h2>
+        <p class="lead">AI 안부 전화를 예약하고, 자녀 폰에 있는 부모님 동영상과 통화 녹음본을 첨부해 보세요. 여기서 체험한 내용은 어디에도 저장·전송되지 않습니다.</p>
+      </div>
+
+      <div class="pv-lock reveal" id="voicePreview">
+        <div class="pv-lock-visual">
+          <span class="pv-lock-who">어머니 · 이영순 · 12월 14일 통화</span>
+          <strong class="pv-lock-title">스무 살, 동네 앞 골목에서</strong>
+          <div class="pv-lock-waves">
+            <div class="pv-lock-wave" aria-hidden="true"></div>
+            <span class="pv-lock-badge">🔒 결제 시 열립니다</span>
+          </div>
+        </div>
+        <div class="pv-lock-copy">
+          <span class="pv-pill">부모님 목소리 · 사후 대화</span>
+          <h3>어머니의 목소리와<br>사후 대화는 결제 시 열립니다</h3>
+          <p>전화 통화로 남긴 실제 목소리와 녹취 전문, 그리고 남겨 둔 음성으로 다시 만나는 ‘사후 목소리 대화’는 유료 플랜에서 열립니다. 지금은 잠금 상태만 미리 보여드려요.</p>
+          <a class="btn btn-amber" href="#pricing" id="unlockBtn">요금제 보고 잠금 해제하기</a>
+        </div>
+      </div>
+
+      <div class="pv-grid">
+        <article class="pv-card reveal" aria-labelledby="pvCallTitle">
+          <span class="pv-pill">AI 부모님 안부 전화</span>
+          <h3 id="pvCallTitle">AI가 부모님께 전화할 요일과 시간을 정해 보세요</h3>
+          <p class="pv-desc">부모님은 전화만 받으시면 됩니다. 희망 요일과 시간대를 고르면 AI 안부 전화 일정이 이렇게 잡혀요.</p>
+          <form id="pvCallForm" novalidate>
+            <div class="field">
+              <label class="lbl" for="pvCallName">부모님 호칭<span class="req" aria-hidden="true">*</span></label>
+              <input type="text" id="pvCallName" name="callName" maxlength="20" placeholder="예) 어머니" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <label class="lbl" for="pvCallPhone">부모님 연락처<span class="req" aria-hidden="true">*</span></label>
+              <input type="tel" id="pvCallPhone" name="callPhone" inputmode="tel" maxlength="20" placeholder="010-0000-0000" autocomplete="off" required>
+            </div>
+            <div class="field">
+              <div class="pv-field-row">
+                <div>
+                  <label class="lbl" for="pvCallDay">희망 요일</label>
+                  <select id="pvCallDay" name="callDay">
+                    <option value="0">일요일</option>
+                    <option value="1">월요일</option>
+                    <option value="2">화요일</option>
+                    <option value="3">수요일</option>
+                    <option value="4">목요일</option>
+                    <option value="5">금요일</option>
+                    <option value="6" selected>토요일</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="lbl" for="pvCallTime">시간대</label>
+                  <select id="pvCallTime" name="callTime">
+                    <option value="09:00">오전 9시</option>
+                    <option value="10:00">오전 10시</option>
+                    <option value="11:00">오전 11시</option>
+                    <option value="14:00">오후 2시</option>
+                    <option value="15:00" selected>오후 3시</option>
+                    <option value="16:00">오후 4시</option>
+                    <option value="19:00">오후 7시</option>
+                    <option value="20:00">오후 8시</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <p class="form-msg pv-msg" id="pvCallMsg" role="alert" aria-live="polite"></p>
+            <button type="submit" class="btn btn-primary pv-submit">AI 전화 예약하기</button>
+            <p class="pv-note" style="margin-top:10px">* 체험용 미리보기예요. 실제 예약·전화는 정식 출시 후 진행됩니다.</p>
+          </form>
+          <div class="pv-booking" id="pvBooking" hidden role="status" aria-live="polite">
+            <span class="pv-booking-badge">예약 미리보기</span>
+            <strong id="pvBookingTitle"></strong>
+            <p id="pvBookingDesc"></p>
+            <button type="button" class="pv-again" id="pvAgainBtn">다시 해보기</button>
+          </div>
+        </article>
+
+        <article class="pv-card reveal" aria-labelledby="pvAttachTitle">
+          <span class="pv-pill">동영상 · 통화 녹음본 첨부</span>
+          <h3 id="pvAttachTitle">전화를 따로 걸지 않아도, 부모님의 얼굴과 목소리를 모아 둘 수 있어요</h3>
+          <p class="pv-desc">자녀 폰에 있는 부모님 동영상(MP4·MOV)이나 통화 녹음본(M4A·MP3·WAV)을 첨부하면 목소리·얼굴 데이터로 보관할 준비가 돼요.</p>
+
+          <label class="pv-drop" for="pvVideoInput">
+            <span class="pv-drop-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="12" height="12" rx="2.5"/><path d="M15 10.5l6-3.5v10l-6-3.5z"/></svg></span>
+            <span class="pv-drop-text"><strong>부모님 동영상 첨부</strong><span>MP4 · MOV · 탭하거나 파일을 여기로 끌어 놓으세요</span></span>
+            <input type="file" id="pvVideoInput" accept="video/mp4,video/quicktime,.mp4,.mov">
+          </label>
+          <p class="pv-msg" id="pvVideoMsg" role="alert" aria-live="polite"></p>
+          <div class="pv-file" id="pvVideoResult" hidden>
+            <div class="pv-file-row"><span class="pv-file-name"></span><span class="pv-file-meta"></span></div>
+            <span class="pv-file-badge">동영상 첨부됨 · 로컬 미리보기</span>
+            <video id="pvVideoPreview" controls playsinline preload="metadata"></video>
+          </div>
+
+          <label class="pv-drop" for="pvAudioInput" style="margin-top:12px">
+            <span class="pv-drop-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span>
+            <span class="pv-drop-text"><strong>통화 녹음본 첨부</strong><span>M4A · MP3 · WAV · 탭하거나 파일을 여기로 끌어 놓으세요</span></span>
+            <input type="file" id="pvAudioInput" accept="audio/mp4,audio/x-m4a,audio/mpeg,audio/wav,audio/x-wav,.m4a,.mp3,.wav">
+          </label>
+          <p class="pv-msg" id="pvAudioMsg" role="alert" aria-live="polite"></p>
+          <div class="pv-file" id="pvAudioResult" hidden>
+            <div class="pv-file-row"><span class="pv-file-name"></span><span class="pv-file-meta"></span></div>
+            <span class="pv-file-badge">통화 녹음본 첨부됨 · 로컬 미리보기</span>
+            <audio id="pvAudioPreview" controls preload="metadata"></audio>
+          </div>
+
+          <p class="pv-note">* 이 화면은 로컬 시연입니다. 첨부한 파일은 브라우저 안에서만 미리 보이고 어디에도 전송·저장되지 않아요.</p>
         </article>
       </div>
     </div>
@@ -850,15 +1168,15 @@ body.no-scroll{overflow:hidden}
           <button type="button" class="refund-link" data-legal="refund">환불·청약철회 정책 전문 보기 →</button>
         </div>
 
-        <div class="promo-timer" id="promoTimer" role="timer" aria-live="off" aria-label="초기 런칭 혜택 종료까지 남은 시간">
+        <div class="promo-timer" id="promoTimer" role="timer" aria-live="off" aria-label="런칭 특가 종료까지 남은 시간">
           <div class="timer-top">
-            <span class="timer-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3"/></svg><span id="timerTitle">초기 런칭 혜택 종료까지</span></span>
-            <span class="timer-badge" id="timerBadge">한정 할인</span>
+            <span class="timer-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6M12 2v3"/></svg><span id="timerTitle">런칭 특가 종료까지</span></span>
+            <span class="timer-badge" id="timerBadge">30일 한정</span>
           </div>
           <div class="timer-clock" aria-hidden="true">
-            <span class="t-seg" id="tMin">59</span><span class="t-colon blink">:</span><span class="t-seg" id="tSec">59</span><span class="t-dot">.</span><span class="t-seg t-cs" id="tCs">00</span>
+            <span class="t-seg" id="tDay">29</span><span class="t-unit">일</span><span class="t-seg" id="tHour">23</span><span class="t-colon blink">:</span><span class="t-seg" id="tMin">59</span><span class="t-colon blink">:</span><span class="t-seg" id="tSec">59</span><span class="t-dot">.</span><span class="t-seg t-cs" id="tCs">00</span>
           </div>
-          <p class="timer-warn" id="timerWarn">시간이 지나면 정상가(<strong>월 9,900원 · 연 89,000원 · 평생 239,000원</strong>)로 자동 인상됩니다</p>
+          <p class="timer-warn" id="timerWarn">30일이 지나면 정상가(<strong>월 9,900원 · 연 89,000원 · 평생 239,000원</strong>)로 자동 인상됩니다 · 한 번 끝나면 다시 연장되지 않아요</p>
         </div>
 
         <p class="price-note">
@@ -1175,9 +1493,9 @@ body.no-scroll{overflow:hidden}
     reveals.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // ===== 요금제 선택 + 스탑워치 (초기 런칭 혜택 · 59:59.00 · 0.01초 단위) =====
-  var PROMO_KEY = 'ongi.promo.deadline';
-  var PROMO_START_MS = (59 * 60 + 59) * 1000;
+  // ===== 요금제 선택 + 런칭 특가 카운트다운 (30일 · 고정 1회성 마감 · 0.01초 단위) =====
+  var PROMO_KEY = 'ongi.promo.deadline30';
+  var PROMO_WINDOW_MS = 30 * 24 * 60 * 60 * 1000; /* 30일 */
   var PLANS = {
     free:     { name: '무료', term: '0원 · 진입 플랜', was: 0, sale: 0, normal: 0, per: '',
                 feats: ['흑백사진 컬러 복원', '기념일/성묘 알림', '직접 녹음 보관', 'AI 안부 전화 1회 체험'] },
@@ -1246,7 +1564,7 @@ body.no-scroll{overflow:hidden}
   syncPlanUI();
 
   var promoTimerEl = document.getElementById('promoTimer');
-  var tMin = document.getElementById('tMin'), tSec = document.getElementById('tSec'), tCs = document.getElementById('tCs');
+  var tDay = document.getElementById('tDay'), tHour = document.getElementById('tHour'), tMin = document.getElementById('tMin'), tSec = document.getElementById('tSec'), tCs = document.getElementById('tCs');
   var promoDeadline = 0, promoLastSr = '';
 
   function promoAriaText(text) {
@@ -1256,27 +1574,34 @@ body.no-scroll{overflow:hidden}
   }
   function renderPromoClock(remainMs) {
     var totalCs = Math.max(0, Math.ceil(remainMs / 10));
-    var mm = Math.floor(totalCs / 6000);
-    var ss = Math.floor((totalCs % 6000) / 100);
+    var dd = Math.floor(totalCs / 8640000);
+    var rest = totalCs % 8640000;
+    var hh = Math.floor(rest / 360000);
+    var mm = Math.floor((rest % 360000) / 6000);
+    var ss = Math.floor((rest % 6000) / 100);
     var cs = totalCs % 100;
+    var dTxt = String(dd);
+    var hTxt = String(hh).padStart(2, '0');
     var mTxt = String(mm).padStart(2, '0');
     var sTxt = String(ss).padStart(2, '0');
     var cTxt = String(cs).padStart(2, '0');
+    if (tDay && tDay.textContent !== dTxt) tDay.textContent = dTxt;
+    if (tHour && tHour.textContent !== hTxt) tHour.textContent = hTxt;
     if (tMin && tMin.textContent !== mTxt) tMin.textContent = mTxt;
     if (tSec && tSec.textContent !== sTxt) tSec.textContent = sTxt;
     if (tCs && tCs.textContent !== cTxt) tCs.textContent = cTxt;
-    promoAriaText('초기 런칭 혜택 종료까지 ' + mm + '분 ' + ss + '초 남음');
+    promoAriaText('런칭 특가 종료까지 ' + dd + '일 ' + hh + '시간 ' + mm + '분 ' + ss + '초 남음');
   }
   function applyPromoState() {
     if (pricingPanel) pricingPanel.classList.toggle('promo-over', !promoActive);
     var title = document.getElementById('timerTitle');
     var badge = document.getElementById('timerBadge');
     var warn = document.getElementById('timerWarn');
-    if (title) title.textContent = promoActive ? '초기 런칭 혜택 종료까지' : '초기 런칭 혜택이 종료되었어요';
-    if (badge) badge.textContent = promoActive ? '한정 할인' : '정상가 적용';
+    if (title) title.textContent = promoActive ? '런칭 특가 종료까지' : '런칭 특가가 종료되었어요';
+    if (badge) badge.textContent = promoActive ? '30일 한정' : '정상가 적용';
     if (warn) {
       warn.innerHTML = promoActive
-        ? '시간이 지나면 정상가(<strong>월 9,900원 · 연 89,000원 · 평생 239,000원</strong>)로 자동 인상됩니다'
+        ? '30일이 지나면 정상가(<strong>월 9,900원 · 연 89,000원 · 평생 239,000원</strong>)로 자동 인상됩니다 · 한 번 끝나면 다시 연장되지 않아요'
         : '지금은 정상가(<strong>월 9,900원 · 연 89,000원 · 평생 239,000원</strong>)가 적용됩니다';
     }
     syncPlanUI();
@@ -1286,7 +1611,7 @@ body.no-scroll{overflow:hidden}
     if (remain <= 0) {
       promoActive = false;
       renderPromoClock(0);
-      promoAriaText('초기 런칭 혜택이 종료되었습니다');
+      promoAriaText('런칭 특가가 종료되었습니다');
       applyPromoState();
       return;
     }
@@ -1294,11 +1619,17 @@ body.no-scroll{overflow:hidden}
     requestAnimationFrame(promoTick);
   }
   (function initPromoTimer() {
+    /* 1회성 30일 마감: 처음 저장된 마감 시각(localStorage)을 그대로 쓰고, 만료 후에도 다시 30일로 되돌리지 않는다 */
     var dl = 0;
-    try { dl = Number(sessionStorage.getItem(PROMO_KEY)) || 0; } catch (e) { dl = 0; }
+    try { dl = Number(localStorage.getItem(PROMO_KEY)) || 0; } catch (e) { dl = 0; }
     if (!dl || !isFinite(dl)) {
-      dl = Date.now() + PROMO_START_MS;
-      try { sessionStorage.setItem(PROMO_KEY, String(dl)); } catch (e) {}
+      try { dl = Number(sessionStorage.getItem(PROMO_KEY)) || 0; } catch (e) { dl = 0; }
+    }
+    if (!dl || !isFinite(dl)) {
+      dl = Date.now() + PROMO_WINDOW_MS;
+      var saved = false;
+      try { localStorage.setItem(PROMO_KEY, String(dl)); saved = true; } catch (e) { saved = false; }
+      if (!saved) { try { sessionStorage.setItem(PROMO_KEY, String(dl)); } catch (e) {} }
     }
     promoDeadline = dl;
     promoActive = dl > Date.now();
@@ -1308,7 +1639,7 @@ body.no-scroll{overflow:hidden}
       requestAnimationFrame(promoTick);
     } else {
       renderPromoClock(0);
-      promoAriaText('초기 런칭 혜택이 종료되었습니다');
+      promoAriaText('런칭 특가가 종료되었습니다');
     }
   })();
 
@@ -1425,6 +1756,130 @@ body.no-scroll{overflow:hidden}
     setError('');
     form.elements.name.focus();
   });
+
+  // ===== 온기 미리보기: 잠금 파형 · AI 전화 예약 데모 · 동영상/녹음본 첨부 (로컬 시연) =====
+  (function initPreview() {
+    var wave = document.querySelector('.pv-lock-wave');
+    if (wave) {
+      var H = [34,52,70,46,86,62,40,76,94,56,38,68,88,50,34,64,82,58,42,74,90,52,36,60,78,44,54,72,48,84,60,40,74,88,56,38,66,80,50,36];
+      var html = '';
+      for (var i = 0; i < 44; i++) html += '<span style="--h:' + H[(i * 5) % H.length] + '%"></span>';
+      wave.innerHTML = html;
+    }
+
+    var unlockBtn = document.getElementById('unlockBtn');
+    if (unlockBtn) unlockBtn.addEventListener('click', function () {
+      if (!pricingPanel) return;
+      pricingPanel.classList.remove('unlock-flash');
+      void pricingPanel.offsetWidth;
+      pricingPanel.classList.add('unlock-flash');
+    });
+
+    /* AI 부모님 안부 전화 예약 — 체험용 데모 (저장·전송 없음) */
+    var callForm = document.getElementById('pvCallForm');
+    if (callForm) {
+      var callMsg = document.getElementById('pvCallMsg');
+      var booking = document.getElementById('pvBooking');
+      var bookingTitle = document.getElementById('pvBookingTitle');
+      var bookingDesc = document.getElementById('pvBookingDesc');
+      var againBtn = document.getElementById('pvAgainBtn');
+      var DAY_KO = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+      var TIME_KO = { '09:00': '오전 9시', '10:00': '오전 10시', '11:00': '오전 11시', '14:00': '오후 2시', '15:00': '오후 3시', '16:00': '오후 4시', '19:00': '오후 7시', '20:00': '오후 8시' };
+      var nextCallDate = function (dayIdx, hhmm) {
+        var p = hhmm.split(':');
+        var now = new Date();
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate(), Number(p[0]), Number(p[1]), 0, 0);
+        d.setDate(d.getDate() + ((dayIdx - d.getDay() + 7) % 7));
+        if (d.getTime() <= now.getTime()) d.setDate(d.getDate() + 7);
+        return d;
+      };
+      callForm.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var name = callForm.elements.callName.value.replace(/\s+/g, ' ').trim();
+        var phone = callForm.elements.callPhone.value.trim();
+        var day = Number(callForm.elements.callDay.value);
+        var time = callForm.elements.callTime.value;
+        callMsg.textContent = '';
+        if (!name) { callMsg.textContent = '부모님 호칭을 입력해 주세요.'; callForm.elements.callName.focus(); return; }
+        if (!/^[0-9+\-\s()]{8,}$/.test(phone)) { callMsg.textContent = '연락처를 숫자와 하이픈으로 정확히 입력해 주세요.'; callForm.elements.callPhone.focus(); return; }
+        var d = nextCallDate(day, time);
+        var timeLabel = TIME_KO[time] || time;
+        bookingTitle.textContent = name + ' · 매주 ' + DAY_KO[day] + ' ' + timeLabel;
+        bookingDesc.textContent = '첫 AI 안부 전화: ' + d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + DAY_KO[day].charAt(0) + ') ' + timeLabel + ' · 통화 1시간 전에 자녀에게 알려드려요.';
+        callForm.hidden = true;
+        booking.hidden = false;
+      });
+      if (againBtn) againBtn.addEventListener('click', function () {
+        booking.hidden = true;
+        callForm.hidden = false;
+        callMsg.textContent = '';
+        callForm.elements.callName.focus();
+      });
+    }
+
+    /* 동영상(.mp4/.mov) · 통화 녹음본(.m4a/.mp3/.wav) 첨부 — 기기 안 미리보기만 */
+    var fmtBytes = function (n) {
+      if (n >= 1048576) return (n / 1048576).toFixed(1) + 'MB';
+      return Math.max(1, Math.round(n / 1024)) + 'KB';
+    };
+    var fmtSec = function (s) {
+      s = Math.round(s);
+      return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+    };
+    var bindAttach = function (inputId, resultId, msgId, previewId, kind) {
+      var input = document.getElementById(inputId);
+      if (!input) return;
+      var result = document.getElementById(resultId);
+      var msg = document.getElementById(msgId);
+      var preview = document.getElementById(previewId);
+      var nameEl = result.querySelector('.pv-file-name');
+      var metaEl = result.querySelector('.pv-file-meta');
+      var badgeEl = result.querySelector('.pv-file-badge');
+      var allowed = kind === 'video' ? ['mp4', 'mov'] : ['m4a', 'mp3', 'wav'];
+      var label = kind === 'video' ? 'MP4 · MOV 동영상' : 'M4A · MP3 · WAV 통화 녹음본';
+      var baseBadge = kind === 'video' ? '동영상 첨부됨' : '통화 녹음본 첨부됨';
+      var curUrl = null;
+      var handle = function (file) {
+        if (!file) return;
+        msg.textContent = '';
+        var ext = (file.name.split('.').pop() || '').toLowerCase();
+        if (allowed.indexOf(ext) === -1) {
+          msg.textContent = label + ' 파일만 첨부할 수 있어요.';
+          input.value = '';
+          return;
+        }
+        if (curUrl) { try { URL.revokeObjectURL(curUrl); } catch (e) {} }
+        curUrl = URL.createObjectURL(file);
+        preview.src = curUrl;
+        nameEl.textContent = file.name;
+        metaEl.textContent = fmtBytes(file.size);
+        badgeEl.textContent = baseBadge + ' · 로컬 미리보기';
+        result.hidden = false;
+      };
+      input.addEventListener('change', function () { handle(input.files && input.files[0]); });
+      var drop = input.closest('.pv-drop');
+      if (drop) {
+        ['dragenter', 'dragover'].forEach(function (ev) {
+          drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('drag'); });
+        });
+        ['dragleave', 'drop'].forEach(function (ev) {
+          drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('drag'); });
+        });
+        drop.addEventListener('drop', function (e) {
+          var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          handle(f);
+        });
+      }
+      preview.addEventListener('loadedmetadata', function () {
+        if (isFinite(preview.duration) && preview.duration > 0) badgeEl.textContent = baseBadge + ' · 미리보기 ' + fmtSec(preview.duration);
+      });
+      preview.addEventListener('error', function () {
+        badgeEl.textContent = baseBadge + ' · 이 브라우저에서는 미리보기가 열리지 않아요';
+      });
+    };
+    bindAttach('pvVideoInput', 'pvVideoResult', 'pvVideoMsg', 'pvVideoPreview', 'video');
+    bindAttach('pvAudioInput', 'pvAudioResult', 'pvAudioMsg', 'pvAudioPreview', 'audio');
+  })();
 
   // ===== 정책·약관 모달 =====
   var LEGAL = {
