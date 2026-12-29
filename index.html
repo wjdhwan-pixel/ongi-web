@@ -654,10 +654,282 @@ body.no-scroll{overflow:hidden}
   .pv-card{padding:22px 20px 20px}
   .pv-field-row{grid-template-columns:1fr 1fr}
 }
+
+/* =====================================================================
+   ONGI — Editorial refinement v2
+   호두나무(walnut) · 린넨(linen) · 앰버 골드(gold) · 종이 결(grain)
+   ===================================================================== */
+:root{
+  --walnut:#2A1B12;
+  --walnut-2:#3A2618;
+  --gold:#C9963F;
+  --gold-2:#E7B768;
+  --gold-3:#F6E3BE;
+  --paper:#FFFDF8;
+  --shadow-lg:0 34px 70px -30px rgba(74,44,14,.38), 0 14px 30px -16px rgba(74,44,14,.16);
+  --shadow-md:0 18px 44px -20px rgba(74,44,14,.30);
+}
+
+/* ---------- 종이 질감 오버레이 ---------- */
+body::before{
+  content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.6;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.055'/%3E%3C/svg%3E");
+}
+.scroll-progress{position:fixed;top:0;left:0;right:0;height:2.5px;z-index:200;pointer-events:none}
+.scroll-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#9A5518,#E7A354 55%,#F6D9A0);box-shadow:0 0 12px rgba(231,163,84,.6)}
+
+/* ---------- 상단 바 ---------- */
+.topbar{background:rgba(251,246,236,.76);backdrop-filter:saturate(160%) blur(22px);-webkit-backdrop-filter:saturate(160%) blur(22px);border-bottom:1px solid rgba(70,50,28,.06)}
+.topbar.scrolled{background:rgba(251,246,236,.9);border-bottom-color:rgba(70,50,28,.12);box-shadow:0 12px 32px -20px rgba(74,44,14,.4)}
+.topbar-in{height:80px}
+.brand{font-size:22px}
+.brand .candle{width:28px;height:28px;filter:drop-shadow(0 4px 8px rgba(231,163,84,.45))}
+.brand small{font-size:11px;letter-spacing:.28em}
+.nav{gap:32px}
+.nav a.navlink{position:relative;font-size:14.5px}
+.nav a.navlink::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,var(--amber),var(--gold-2));transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav a.navlink:hover::after{transform:scaleX(1)}
+.nav .btn-primary{background:linear-gradient(135deg,#3A2618,#2A1B12);box-shadow:0 10px 24px -10px rgba(42,27,18,.55), inset 0 1px 0 rgba(255,230,190,.2);border-color:rgba(231,163,84,.28)}
+.nav .btn-primary:hover{background:linear-gradient(135deg,#46301F,#33221A)}
+
+/* ---------- 버튼 ---------- */
+.btn{letter-spacing:-.005em}
+.btn-amber{background:linear-gradient(135deg,#C2732A 0%,#D8903F 48%,#E3A24F 100%);border-color:rgba(255,220,170,.35);box-shadow:0 14px 30px -10px rgba(194,115,42,.55), inset 0 1px 0 rgba(255,240,210,.45)}
+.btn-amber:hover{filter:none;transform:translateY(-1px);background:linear-gradient(135deg,#C87A30 0%,#DD9847 48%,#E8A957 100%);box-shadow:0 18px 36px -12px rgba(194,115,42,.6), inset 0 1px 0 rgba(255,240,210,.5)}
+.btn-ghost{background:rgba(255,253,248,.55);border-color:rgba(70,50,28,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 18px -12px rgba(74,44,14,.3)}
+.btn-ghost:hover{background:rgba(255,253,248,.92);border-color:rgba(154,85,24,.5);color:var(--amber-deep);transform:translateY(-1px)}
+
+/* ---------- 히어로 ---------- */
+.hero{padding:88px 0 104px;background:linear-gradient(180deg,#FCF8F0 0%,var(--cream) 72%)}
+.hero::before{background:
+  radial-gradient(46% 48% at 86% 12%, rgba(231,163,84,.30) 0%, rgba(231,163,84,0) 62%),
+  radial-gradient(40% 44% at 2% 92%, rgba(214,160,110,.18) 0%, rgba(231,163,84,0) 68%),
+  radial-gradient(30% 34% at 42% 6%, rgba(255,236,205,.55) 0%, rgba(255,236,205,0) 70%)}
+.hero-badge{padding:9px 18px 9px 15px;background:rgba(255,252,246,.72);border:1px solid rgba(194,115,42,.32);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 24px -14px rgba(194,115,42,.5), inset 0 1px 0 rgba(255,255,255,.7);font-size:13.5px;letter-spacing:.01em}
+.hero h1{font-size:clamp(40px,5.5vw,64px);line-height:1.2;letter-spacing:-.035em}
+.hero h1 em{background:linear-gradient(100deg,#8A4710 0%,#C2732A 48%,#DE9F4F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 em::after{bottom:.02em;height:.2em;background:linear-gradient(90deg,rgba(231,163,84,.55),rgba(231,163,84,.12));border-radius:999px}
+.hero-sub{font-size:clamp(16.5px,1.55vw,19px);line-height:1.75;max-width:540px}
+.hero-sub strong{color:var(--amber-deep);font-weight:800}
+.hero-cta{gap:12px;margin-top:36px}
+.hero-cta .btn{padding:16px 30px;font-size:16.5px}
+.hero-chips{gap:9px 10px;margin-top:32px}
+.chip{padding:8px 14px;background:rgba(255,253,248,.62);border-color:rgba(70,50,28,.12);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 4px 14px -10px rgba(74,44,14,.28)}
+.hero-visual{position:relative;isolation:isolate}
+.hero-visual::before{content:"";position:absolute;inset:-10% -12% -8% -10%;z-index:-1;background:radial-gradient(55% 55% at 58% 42%, rgba(231,163,84,.34), rgba(231,163,84,0) 70%);filter:blur(6px)}
+.hero-visual::after{content:"";position:absolute;right:-8px;top:26px;width:78%;height:70%;z-index:-1;border-radius:30px;background:linear-gradient(160deg,rgba(255,253,248,.85),rgba(245,236,221,.55));border:1px solid rgba(194,115,42,.2);transform:rotate(4deg);box-shadow:0 24px 50px -30px rgba(90,58,20,.45)}
+.hero-card{z-index:1;border-radius:30px;padding:16px 16px 22px;background:linear-gradient(180deg,#FFFEFB 0%,#FFFCF6 100%);border:1px solid rgba(255,255,255,.9);box-shadow:0 40px 80px -36px rgba(74,44,14,.5), 0 16px 36px -20px rgba(74,44,14,.22), 0 0 0 1px rgba(70,50,28,.08);transform:rotate(1.2deg)}
+.hero-card::before{border-radius:30px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,0) 42%)}
+.photo-frame{border-radius:20px;box-shadow:inset 0 0 0 1px rgba(70,50,28,.08)}
+.photo-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,240,210,.14) 0%,rgba(255,240,210,0) 30%,rgba(60,36,14,.18) 100%)}
+.photo-tag{background:rgba(34,22,12,.55);border:1px solid rgba(255,225,180,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:7px 14px;letter-spacing:.02em}
+.photo-restore{border-radius:16px;background:linear-gradient(180deg,rgba(245,236,221,.9),rgba(240,228,208,.65));border-color:rgba(70,50,28,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.wave-card{border-radius:20px;border:1px solid rgba(231,163,84,.2);background:linear-gradient(160deg,#33221A 0%,#241710 60%,#1B100A 100%);box-shadow:0 24px 44px -18px rgba(27,16,10,.65), inset 0 1px 0 rgba(255,220,170,.16)}
+.wave rect{transform-box:fill-box;transform-origin:center;animation:waveBreath 2.6s ease-in-out infinite}
+.wave rect:nth-child(3n){animation-delay:-.4s}
+.wave rect:nth-child(3n+1){animation-delay:-.9s}
+.wave rect:nth-child(4n){animation-delay:-1.5s}
+@keyframes waveBreath{0%,100%{transform:scaleY(.82);opacity:.72}50%{transform:scaleY(1);opacity:1}}
+
+/* ---------- 섹션 머리 ---------- */
+.section{padding:104px 0}
+.section-head{margin-bottom:52px}
+.eyebrow{padding:7px 16px 7px 12px;border-radius:999px;background:rgba(255,253,248,.7);border:1px solid rgba(194,115,42,.24);box-shadow:0 6px 16px -12px rgba(74,44,14,.35);font-size:12.5px;letter-spacing:.16em;color:var(--amber-deep);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);margin-bottom:22px}
+.eyebrow::before{width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 3px rgba(194,115,42,.16)}
+.center .eyebrow::before{display:inline-block}
+.h2{font-size:clamp(28px,4vw,44px);line-height:1.26;letter-spacing:-.025em}
+.lead{margin-top:18px;line-height:1.75}
+
+/* ---------- 왜 지금일까요 ---------- */
+.why{background:linear-gradient(180deg,#FCF8F0 0%,var(--cream-2) 100%);border-top:1px solid rgba(70,50,28,.08);border-bottom:1px solid rgba(70,50,28,.08)}
+.why-grid{gap:20px}
+.why-card{position:relative;overflow:hidden;padding:32px 28px 30px;border-radius:24px;background:linear-gradient(170deg,rgba(255,254,250,.94),rgba(252,245,232,.72));border:1px solid rgba(70,50,28,.1);box-shadow:0 12px 30px -20px rgba(90,58,20,.35);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.why-card::before{content:"";position:absolute;left:28px;right:28px;top:0;height:2px;border-radius:0 0 2px 2px;background:linear-gradient(90deg,transparent,var(--gold-2) 30%,var(--gold-2) 70%,transparent);opacity:.55}
+.why-card:hover{transform:translateY(-5px);box-shadow:0 26px 48px -24px rgba(90,58,20,.45);border-color:rgba(194,115,42,.3)}
+.why-card .num{display:inline-grid;place-items:center;min-width:42px;height:42px;padding:0 10px;border-radius:999px;border:1px solid rgba(194,115,42,.32);background:rgba(255,252,246,.7);font-size:13.5px;letter-spacing:.08em}
+.why-card h3{font-size:21px;margin-top:16px}
+.why-card p{font-size:15.5px;line-height:1.7;margin-top:10px}
+
+/* ---------- 마음을 담은 한마디 ---------- */
+.letter{padding:100px 0;background:linear-gradient(180deg,#F7EFDF 0%,var(--cream) 100%)}
+.letter::after{content:"\201C";position:absolute;left:50%;top:20px;transform:translateX(-50%);font-family:var(--serif);font-size:230px;line-height:1;color:rgba(194,115,42,.07);pointer-events:none}
+.letter-in{position:relative;z-index:1}
+.letter-flame{filter:drop-shadow(0 6px 14px rgba(231,163,84,.55))}
+.letter-line{font-size:clamp(21px,2.8vw,31px);line-height:1.64;letter-spacing:-.015em}
+.letter-line em{background:linear-gradient(100deg,#8A4710,#C2732A 60%,#DE9F4F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.letter-sub{font-size:clamp(15px,1.5vw,17.5px);line-height:1.9}
+.letter-sign{font-size:13.5px;letter-spacing:.12em}
+
+/* ---------- 3단계 가치 ---------- */
+.journey-grid{gap:22px}
+.phase{border-radius:28px;padding:32px 28px 30px;background:linear-gradient(172deg,#FFFEFB 0%,#FCF6EB 100%);border:1px solid rgba(70,50,28,.1);box-shadow:0 16px 40px -26px rgba(90,58,20,.4);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.phase::after{content:"";position:absolute;left:28px;right:28px;top:0;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);opacity:.5;transition:opacity .25s ease}
+.phase:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:rgba(194,115,42,.32)}
+.phase:hover::after{opacity:1}
+.phase.featured{border-color:rgba(194,115,42,.55);background:linear-gradient(172deg,#FFFEFB 0%,#FBF1DE 100%);box-shadow:0 30px 60px -28px rgba(194,115,42,.5), 0 0 0 1px rgba(231,163,84,.18)}
+.phase.featured::after{opacity:1;height:3px}
+.phase-step{font-size:52px;color:rgba(194,115,42,.22)}
+.phase.featured .phase-step{background:linear-gradient(160deg,#E3A24F,#B76A24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.phase-tag{padding:6px 13px;background:rgba(255,253,248,.75);border-color:rgba(70,50,28,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
+.phase-tag.amber{background:linear-gradient(135deg,rgba(248,229,201,.95),rgba(243,220,186,.75));border-color:rgba(194,115,42,.32);color:var(--amber-deep)}
+.phase h3{font-size:22.5px}
+.phase ul{margin-top:20px;gap:13px}
+.phase li{font-size:15px;line-height:1.62}
+.phase li svg{width:19px;height:19px;color:#C27E33}
+
+/* ---------- 활용 시나리오 ---------- */
+.case-note{padding:9px 20px;background:rgba(248,229,201,.8);border-color:rgba(194,115,42,.3);box-shadow:0 8px 20px -16px rgba(194,115,42,.6)}
+.case-grid{gap:18px}
+.case-card{padding:28px 28px 26px;border-radius:24px;background:linear-gradient(170deg,rgba(255,254,250,.95),rgba(252,246,235,.78));border:1px solid rgba(70,50,28,.1);box-shadow:0 14px 34px -24px rgba(90,58,20,.4);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.case-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(194,115,42,.28)}
+.case-tag{padding:5px 13px;background:linear-gradient(135deg,rgba(248,229,201,.95),rgba(255,253,248,.8));border-color:rgba(194,115,42,.26);color:var(--amber-deep)}
+.case-card h3{font-size:21px}
+.case-card p{font-size:15px;line-height:1.7}
+.case-how li{font-size:14px;line-height:1.62}
+
+/* ---------- 미리보기 ---------- */
+.preview{background:linear-gradient(180deg,#F7EFDF 0%,var(--cream) 100%)}
+.pv-lock{border-radius:30px;border:1px solid rgba(231,163,84,.24);background:linear-gradient(150deg,#33231A 0%,#251810 55%,#1A0F09 100%);box-shadow:0 40px 80px -36px rgba(27,16,10,.7), inset 0 1px 0 rgba(255,220,170,.14)}
+.pv-lock-visual{border-right-color:rgba(231,163,84,.16)}
+.pv-lock-badge{background:rgba(20,12,6,.72);border-color:rgba(231,163,84,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 28px -10px rgba(0,0,0,.6), 0 0 0 4px rgba(231,163,84,.10)}
+.pv-lock-copy .btn{margin-top:12px}
+.pv-card{border-radius:24px;padding:30px 28px 28px;background:linear-gradient(170deg,rgba(255,254,250,.95),rgba(252,246,235,.8));border:1px solid rgba(70,50,28,.1);box-shadow:0 16px 40px -28px rgba(90,58,20,.4);transition:transform .28s ease,box-shadow .28s ease}
+.pv-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+.pv-pill{border-color:rgba(194,115,42,.26);background:rgba(248,229,201,.85);letter-spacing:.02em}
+.pv-drop{border-color:rgba(154,85,24,.3);background:linear-gradient(180deg,rgba(251,246,236,.9),rgba(245,236,221,.65));transition:border-color .18s ease,background .18s ease,transform .18s ease,box-shadow .18s ease}
+.pv-drop:hover{border-color:var(--amber);background:linear-gradient(180deg,#FCF4E6,#F7E9D2);box-shadow:0 12px 24px -18px rgba(194,115,42,.6)}
+.pv-drop-ico{border-radius:14px;background:linear-gradient(150deg,#3A2618,#241710);box-shadow:inset 0 1px 0 rgba(255,220,170,.18)}
+.pv-card select,input[type=text],input[type=tel],input[type=email],textarea{background:#FFFEFB;box-shadow:inset 0 1px 2px rgba(74,44,14,.05)}
+
+/* ---------- 요금제 ---------- */
+.pricing{border-radius:36px;padding:60px 48px 54px;border:1px solid rgba(231,163,84,.24);background:radial-gradient(90% 70% at 100% 0%,rgba(231,163,84,.35),rgba(231,163,84,0) 55%),radial-gradient(70% 60% at 0% 100%,rgba(154,85,24,.35),rgba(154,85,24,0) 60%),linear-gradient(155deg,#33221A 0%,#241710 48%,#1A100A 100%);box-shadow:0 50px 90px -40px rgba(27,16,10,.75), inset 0 1px 0 rgba(255,220,170,.14)}
+.pricing::before{inset:auto -120px -180px auto;width:460px;height:460px;background:radial-gradient(circle,rgba(231,163,84,.32),rgba(231,163,84,0) 70%)}
+.pricing .eyebrow{background:rgba(231,163,84,.12);border-color:rgba(231,163,84,.42);color:#F3C98C;box-shadow:none;backdrop-filter:none}
+.pricing .eyebrow::before{background:var(--amber-2);box-shadow:0 0 0 3px rgba(231,163,84,.2)}
+.plan-grid{gap:16px;margin-top:36px}
+.plan-card{padding:24px 24px 22px;border-radius:22px;background:linear-gradient(165deg,rgba(255,246,232,.075),rgba(255,246,232,.02));border:1.5px solid rgba(247,237,220,.14);transition:border-color .2s ease,background .2s ease,box-shadow .2s ease,transform .2s ease}
+.plan-card::before{content:"";position:absolute;left:20px;right:20px;top:-1.5px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);opacity:0;transition:opacity .25s ease;pointer-events:none}
+.plan-card:hover{border-color:rgba(231,163,84,.45);background:linear-gradient(165deg,rgba(255,246,232,.1),rgba(255,246,232,.03));transform:translateY(-2px)}
+.plan-card.recommended{border-color:rgba(231,163,84,.5);background:linear-gradient(162deg,rgba(231,163,84,.18),rgba(231,163,84,.04));box-shadow:0 18px 40px -22px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,225,175,.18)}
+.plan-card.selected{border-color:#F5C77E;background:linear-gradient(162deg,rgba(231,163,84,.34),rgba(231,163,84,.10));box-shadow:0 0 0 4px rgba(231,163,84,.22), 0 24px 44px -16px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,235,200,.3)}
+.plan-card.selected::before{opacity:1}
+.plan-name{font-size:24px}
+.plan-term{font-size:13.5px;color:#CDB896}
+.plan-rec{padding:4px 11px;background:linear-gradient(135deg,#F6D9A0,#E7A354);color:#2A1B12;box-shadow:0 6px 14px -8px rgba(231,163,84,.8)}
+.plan-price-row{gap:3px 9px;margin-top:10px}
+.plan-was{font-size:16.5px;color:#B7A183}
+.plan-arrow{font-size:18px;color:#F0BE7A}
+.plan-now .num{font-size:34px}
+.plan-now .per,.plan-now .unit{font-size:15px}
+.plan-check{width:32px;height:32px;border-color:rgba(247,237,220,.3)}
+.plan-card.selected .plan-check{background:linear-gradient(135deg,#F6D49A,#E7A354);border-color:transparent;color:#2A1B12;box-shadow:0 6px 16px -6px rgba(231,163,84,.9)}
+.plan-feats{margin-top:14px;padding-top:14px;border-top-color:rgba(247,237,220,.16)}
+.plan-feat{font-size:14.5px;color:#DDC9A8}
+.plan-feat::before{color:#F0BE7A}
+.refund-badge{padding:18px 20px 14px;border-radius:20px;background:linear-gradient(165deg,rgba(255,230,190,.1),rgba(255,230,190,.03));border:1px solid rgba(231,163,84,.5);box-shadow:inset 0 1px 0 rgba(255,230,190,.12)}
+.refund-badge li{font-size:13.4px;line-height:1.68;color:#F0DCBC}
+.promo-timer{margin-top:18px;padding:24px 22px 20px;border-radius:24px;border:1px solid rgba(231,163,84,.55);background:radial-gradient(70% 100% at 50% 0%,rgba(231,163,84,.22),rgba(231,163,84,0) 70%),linear-gradient(165deg,rgba(20,12,6,.55),rgba(20,12,6,.25));box-shadow:inset 0 1px 0 rgba(255,230,190,.2), 0 22px 44px -22px rgba(0,0,0,.6)}
+.promo-timer::before{content:"";position:absolute;left:14%;right:14%;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,224,170,.85),transparent)}
+.timer-label{font-size:15.5px;letter-spacing:.02em}
+.timer-badge{background:linear-gradient(135deg,#F6D49A,#E7A354);color:#2A1B12;box-shadow:0 6px 16px -8px rgba(231,163,84,.8)}
+.timer-clock{font-size:clamp(26px,7.8vw,60px);margin-top:12px}
+.timer-warn{margin-top:14px;padding-top:14px;border-top-color:rgba(231,163,84,.32);font-size:15px;color:#FFE4BC}
+.price-note{margin-top:28px;color:#BBA789;line-height:1.65}
+
+/* ---------- 보안 약속 ---------- */
+.trust-grid{gap:20px}
+.trust-card{padding:28px;border-radius:24px;background:linear-gradient(170deg,rgba(255,254,250,.95),rgba(252,246,235,.8));border:1px solid rgba(70,50,28,.1);box-shadow:0 14px 34px -24px rgba(90,58,20,.4);transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease}
+.trust-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);border-color:rgba(194,115,42,.26)}
+.trust-ico{width:52px;height:52px;border-radius:16px;background:linear-gradient(150deg,#FBEBD1,#F1D4A6);border:1px solid rgba(194,115,42,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.7), 0 8px 18px -12px rgba(194,115,42,.6);color:var(--amber-deep)}
+.trust-card h3{font-size:20px}
+.trust-card p{font-size:15px;line-height:1.68}
+
+/* ---------- 사전예약 ---------- */
+.reserve{background:linear-gradient(180deg,var(--cream) 0%,#F7EFDF 100%)}
+.reserve-note{border-radius:18px;background:linear-gradient(160deg,rgba(248,229,201,.9),rgba(244,224,192,.6));border-color:rgba(194,115,42,.24)}
+.form-card{border-radius:28px;padding:36px 34px 32px;background:linear-gradient(180deg,#FFFEFB 0%,#FBF5E9 100%);border:1px solid rgba(255,255,255,.8);box-shadow:0 36px 70px -36px rgba(90,58,20,.45), 0 12px 28px -20px rgba(90,58,20,.25), 0 0 0 1px rgba(70,50,28,.06)}
+.form-card h3{font-size:24px}
+.form-plan{border-radius:18px;background:linear-gradient(160deg,#FBEED8,#F5DFBC);border:1px solid rgba(194,115,42,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.chip-radio .cr-box{background:#FFFEFB;box-shadow:inset 0 1px 2px rgba(74,44,14,.04)}
+.chip-radio input:checked + .cr-box{background:linear-gradient(160deg,#FBEED8,#F6E1C2);border-color:var(--amber);box-shadow:0 0 0 3px rgba(194,115,42,.12), inset 0 1px 0 rgba(255,255,255,.6)}
+.refund-notice{border-radius:18px;background:linear-gradient(165deg,#FFF6E8,#FBEBD3);border-color:rgba(194,115,42,.42)}
+.btn-submit{margin-top:10px;padding:18px 26px;font-size:17px}
+.form-foot{margin-top:16px}
+
+/* ---------- FAQ ---------- */
+details.faq{border-radius:20px;background:linear-gradient(170deg,rgba(255,254,250,.95),rgba(252,246,235,.8));border:1px solid rgba(70,50,28,.1);box-shadow:0 8px 22px -18px rgba(90,58,20,.35);transition:border-color .2s ease,box-shadow .2s ease,background .2s ease}
+details.faq:hover{border-color:rgba(194,115,42,.3);box-shadow:0 14px 30px -20px rgba(90,58,20,.4)}
+details.faq[open]{border-color:rgba(194,115,42,.34);background:linear-gradient(170deg,#FFFEFB,#FCF5E8)}
+details.faq summary{font-size:16.5px;padding:21px 46px 21px 0}
+details.faq summary::after{right:2px;top:50%;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:rgba(248,229,201,.85);font-size:20px;line-height:1}
+
+/* ---------- 꼬리말 ---------- */
+.footer{padding:72px 0 46px;background:linear-gradient(180deg,#FBF6EC 0%,#F3E8D5 100%);border-top:1px solid rgba(70,50,28,.1)}
+.footer-in{display:grid;grid-template-columns:1.35fr .8fr 1fr;gap:36px;align-items:start}
+.footer-brand .brand{font-size:21px}
+.footer-tag{margin-top:12px}
+.footer-meta{margin-top:14px;max-width:430px;font-size:12.8px;line-height:1.75}
+.footer-col h4{font-family:var(--sans);font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--amber-deep);margin:4px 0 8px}
+.footer-col p{font-size:13px;line-height:1.7;color:var(--ink-2)}
+.footer-contact-sub{margin-top:6px;color:var(--ink-3)!important;font-size:12.5px!important}
+.footer-inquiry-link{display:inline-flex;align-items:center;gap:4px;margin-top:12px;font-size:13px;font-weight:800;color:var(--amber-deep);text-decoration:none;border-bottom:1px solid rgba(154,85,24,.35);padding-bottom:2px}
+.footer-inquiry-link:hover{border-color:var(--amber-deep)}
+.footer-links.vertical{flex-direction:column;align-items:flex-start;gap:0}
+.footer-legal{margin-top:34px;padding-top:22px;border-top:1px dashed rgba(70,50,28,.2)}
+
+/* ---------- 정책 모달 ---------- */
+.modal-card{border-radius:28px;padding:30px 28px 24px;background:linear-gradient(180deg,#FFFEFB,#FAF3E5);border:1px solid rgba(255,255,255,.8);box-shadow:0 40px 90px -30px rgba(20,12,6,.6)}
+.m-badge{background:linear-gradient(135deg,#F8E5C9,#F1D4A6);border-color:rgba(194,115,42,.28)}
+
+/* ---------- 모바일 하단 CTA ---------- */
+.sticky-cta{background:rgba(251,246,236,.86);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);border-top:1px solid rgba(70,50,28,.1);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky-cta .btn{padding:16px 22px;box-shadow:0 14px 30px -10px rgba(194,115,42,.6)}
+
+/* ---------- 반응형 보정 ---------- */
+@media (max-width:980px){
+  .hero{padding:56px 0 72px}
+  .section{padding:84px 0}
+  .footer-in{grid-template-columns:1fr 1fr;gap:28px}
+  .footer-brand{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  .topbar-in{height:66px}
+  .hero{padding:40px 0 60px}
+  .hero h1{font-size:clamp(34px,10.4vw,44px)}
+  .hero-badge{font-size:12.5px;padding:8px 14px 8px 12px}
+  .hero-card{transform:none;padding:13px 13px 16px;border-radius:26px}
+  .hero-visual::after{display:none}
+  .wave-card{transform:translate(0,-2px) rotate(-.8deg)}
+  .section{padding:68px 0}
+  .section-head{margin-bottom:38px}
+  .pricing{padding:38px 20px 34px;border-radius:28px}
+  .form-card{padding:26px 20px 22px;border-radius:24px}
+  .plan-card{padding:18px 16px 16px;border-radius:18px}
+  .plan-name{font-size:21px}
+  .plan-price-row{gap:2px 6px;flex-wrap:nowrap;white-space:nowrap;margin-top:8px}
+  .plan-was{font-size:14px}
+  .plan-arrow{font-size:15px}
+  .plan-now .per,.plan-now .unit{font-size:13px}
+  .plan-now .num{font-size:27px}
+  .photo-restore{flex-direction:column;align-items:flex-start;gap:5px;padding:10px 12px;font-size:12.5px}
+  .photo-restore .split{white-space:nowrap}
+  .promo-timer{padding:18px 14px 16px;border-radius:20px}
+  .timer-warn{font-size:13.5px}
+  .why-card,.case-card,.pv-card,.trust-card{padding:24px 20px 22px}
+  .phase{padding:28px 22px 26px}
+  .letter{padding:72px 0}
+  .letter::after{font-size:170px}
+  .footer{padding:56px 0 40px}
+  .footer-in{grid-template-columns:1fr;gap:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  .wave rect{animation:none}
+}
 </style>
 <script>document.documentElement.classList.add('js-reveal');</script>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><i id="scrollProgress"></i></div>
 
 <!-- ======================= TOP BAR ======================= -->
 <header class="topbar" id="topbar">
@@ -1308,7 +1580,7 @@ body.no-scroll{overflow:hidden}
           </div>
 
           <div class="field">
-            <label class="lbl" for="f-note">부모님께 남길 한마디<span class="opt">선택</span></label>
+            <label class="lbl" for="f-note">부모님께 남길 한마디 · 문의<span class="opt">선택 · 문의 사항도 여기에</span></label>
             <textarea id="f-note" name="note" maxlength="500" placeholder="예) 엄마, 올해 칠순인데 그때 이야기 꼭 들려줘요."></textarea>
           </div>
 
@@ -1395,15 +1667,15 @@ body.no-scroll{overflow:hidden}
         </details>
         <details class="faq reveal">
           <summary>구독을 중간에 해지하면 어떻게 되나요?</summary>
-          <div class="faq-a">월간·연간 구독은 <b>다음 결제일 전까지 언제든 해지</b>할 수 있고, 해지하면 다음 결제일부터 자동결제가 중단됩니다. 이미 개시된 구독 기간의 <b>잔여 일할 환불은 제공되지 않으며</b>, 남은 기간까지는 그대로 이용하실 수 있습니다. 해지는 정식 출시 후 앱 [기념일·효도] &gt; 요금제에서 하거나 wndhks95@gmail.com으로 요청하실 수 있습니다.</div>
+          <div class="faq-a">월간·연간 구독은 <b>다음 결제일 전까지 언제든 해지</b>할 수 있고, 해지하면 다음 결제일부터 자동결제가 중단됩니다. 이미 개시된 구독 기간의 <b>잔여 일할 환불은 제공되지 않으며</b>, 남은 기간까지는 그대로 이용하실 수 있습니다. 해지는 정식 출시 후 앱 [기념일·효도] &gt; 요금제에서 직접 하실 수 있습니다. 자세한 문의는 이 페이지의 ‘무료 사전예약’ 신청서 문의 칸(정식 출시 후에는 앱 [설정] &gt; 문의하기)을 이용해 주세요.</div>
         </details>
         <details class="faq reveal">
           <summary>실물 양장본이 파손되어 오면 어떻게 하나요?</summary>
-          <div class="faq-a">실물 양장본은 인쇄·제작 착수 전까지는 취소할 수 있습니다. 받은 양장본이 파손·오인쇄·배송 중 훼손된 경우, 수령일로부터 7일 이내에 파손 부위 사진을 첨부해 wndhks95@gmail.com으로 알려주시면 <b>무료로 재제작</b>해 드립니다. 단순 변심에 의한 반품은 제작 착수 전에만 가능합니다.</div>
+          <div class="faq-a">실물 양장본은 인쇄·제작 착수 전까지는 취소할 수 있습니다. 받은 양장본이 파손·오인쇄·배송 중 훼손된 경우, 수령일로부터 7일 이내에 파손 부위 사진을 첨부해 앱 [설정] &gt; 문의하기(출시 전에는 이 페이지의 ‘무료 사전예약’ 신청서 문의 칸)로 알려주시면 <b>무료로 재제작</b>해 드립니다. 단순 변심에 의한 반품은 제작 착수 전에만 가능합니다.</div>
         </details>
         <details class="faq reveal">
           <summary>이중결제됐거나 서비스 장애가 났어요.</summary>
-          <div class="faq-a">같은 기간에 이중결제가 된 경우 이중 청구된 금액 전액을, 서비스 장애로 약속된 서비스를 이용하지 못한 경우 장애 기간에 해당하는 금액을 일할 계산해 환불하거나 이용 기간을 연장해 드립니다. 신청자 성함·결제일을 wndhks95@gmail.com으로 보내주시면 확인 후 처리해 드립니다.</div>
+          <div class="faq-a">같은 기간에 이중결제가 된 경우 이중 청구된 금액 전액을, 서비스 장애로 약속된 서비스를 이용하지 못한 경우 장애 기간에 해당하는 금액을 일할 계산해 환불하거나 이용 기간을 연장해 드립니다. 신청자 성함·결제일을 앱 [설정] &gt; 문의하기(출시 전에는 이 페이지의 ‘무료 사전예약’ 신청서 문의 칸)로 보내주시면 확인 후 처리해 드립니다.</div>
         </details>
         <details class="faq reveal">
           <summary>평생 보관 패스에는 무엇이 포함되나요?</summary>
@@ -1418,7 +1690,7 @@ body.no-scroll{overflow:hidden}
 <footer class="footer">
   <div class="wrap">
     <div class="footer-in">
-      <div>
+      <div class="footer-brand">
         <a class="brand" href="#top" aria-label="온기 ONGI 맨 위로">
           <svg class="candle" viewBox="0 0 32 32" aria-hidden="true">
             <path d="M16 2c2.6 3.4 4.4 6 4.4 8.6 0 2.5-1.9 4.4-4.4 4.4s-4.4-1.9-4.4-4.4C11.6 8 13.4 5.4 16 2z" fill="#E7A354"/>
@@ -1428,20 +1700,29 @@ body.no-scroll{overflow:hidden}
           온기 <small>ONGI</small>
         </a>
         <p class="footer-tag">사라지지 않는 부모님의 목소리, 가족만의 온기</p>
+        <p class="footer-meta">
+          무료 사전예약 단계로, 이 페이지에서 어떤 결제도 진행하지 않습니다.<br>
+          입력하신 정보는 사전예약 안내 목적으로만 사용되며 언제든 삭제를 요청하실 수 있습니다.
+        </p>
       </div>
-      <div class="footer-meta">
-        무료 사전예약 단계로, 이 페이지에서 어떤 결제도 진행하지 않습니다.<br>
-        입력하신 정보는 사전예약 안내 목적으로만 사용되며 언제든 삭제를 요청하실 수 있습니다.
+      <div class="footer-col">
+        <h4>정책 · 약관</h4>
+        <nav class="footer-links vertical" aria-label="정책·약관 안내">
+          <button type="button" class="foot-link" data-legal="refund">환불·청약철회 정책</button>
+          <button type="button" class="foot-link" data-legal="terms">이용약관(요약)</button>
+          <button type="button" class="foot-link" data-legal="privacy">개인정보·동의 안내</button>
+        </nav>
+      </div>
+      <div class="footer-col footer-contact">
+        <h4>문의 안내</h4>
+        <p>무료 사전예약 신청서의 <b>‘문의’ 칸</b>에 남겨주시면 확인 후 순서대로 답변드립니다.</p>
+        <p class="footer-contact-sub">정식 출시 후에는 앱 <b>[설정] &gt; 문의하기</b>로 문의·환불·해지 요청을 접수하실 수 있습니다.</p>
+        <a class="footer-inquiry-link" href="#reserve">사전예약 · 문의 신청서로 이동 →</a>
       </div>
     </div>
     <div class="footer-legal">
       <span>© 2026 온기 (ONGI). All rights reserved.</span>
-      <nav class="footer-links" aria-label="정책·약관 안내">
-        <button type="button" class="foot-link" data-legal="refund">환불·청약철회 정책</button>
-        <button type="button" class="foot-link" data-legal="terms">이용약관(요약)</button>
-        <button type="button" class="foot-link" data-legal="privacy">개인정보·동의 안내</button>
-      </nav>
-      <span>부모님은 전화 한 통으로, 우리는 평생의 온기로.</span>
+      <span class="footer-slogan">부모님은 전화 한 통으로, 우리는 평생의 온기로.</span>
     </div>
   </div>
 </footer>
@@ -1473,11 +1754,19 @@ body.no-scroll{overflow:hidden}
 
   // topbar shadow
   var topbar = document.getElementById('topbar');
+  var progressBar = document.getElementById('scrollProgress');
   function onScroll() {
     if (window.scrollY > 8) topbar.classList.add('scrolled');
     else topbar.classList.remove('scrolled');
+    if (progressBar) {
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progressBar.style.width = (pct * 100).toFixed(2) + '%';
+    }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   onScroll();
 
   // reveal on scroll
@@ -1888,7 +2177,7 @@ body.no-scroll{overflow:hidden}
       updated: '최종 개정 · 2026년 12월 28일',
       html: '<p>온기(ONGI)는 「전자상거래 등에서의 소비자보호에 관한 법률」 등 관련 법령에 따라 환불·청약철회 기준을 아래와 같이 안내합니다.</p>' +
         '<h4>1. 미사용 시 7일 이내 전액 환불</h4>' +
-        '<p>결제일로부터 <strong>7일 이내</strong>에 서비스를 전혀 이용하지 않은 경우(아래 2항의 ‘서비스 개시’가 없었던 경우) 결제 금액 전액을 환불합니다. 환불 요청은 <strong>wndhks95@gmail.com</strong>으로 신청자 성함·결제일을 알려주시면 접수되며, 결제에 사용한 수단으로 영업일 기준 3~7일 이내 처리됩니다(카드사 사정에 따라 반영 시점은 달라질 수 있습니다).</p>' +
+        '<p>결제일로부터 <strong>7일 이내</strong>에 서비스를 전혀 이용하지 않은 경우(아래 2항의 ‘서비스 개시’가 없었던 경우) 결제 금액 전액을 환불합니다. 환불 요청은 <strong>앱 [설정] &gt; 문의하기</strong>(정식 출시 전에는 이 페이지의 ‘무료 사전예약’ 신청서 문의 칸)로 신청자 성함·결제일을 알려주시면 접수되며, 결제에 사용한 수단으로 영업일 기준 3~7일 이내 처리됩니다(카드사 사정에 따라 반영 시점은 달라질 수 있습니다).</p>' +
         '<h4>2. 1회 이상 사용·개시 후 환불 제한</h4>' +
         '<p>결제 후 다음 중 하나라도 이용·개시된 경우, 디지털 콘텐츠·맞춤형 AI 서비스의 특성상 즉시 리소스가 소모되므로 청약철회 및 환불이 제한됩니다.</p>' +
         '<ul><li>AI 안부 전화 1회 이상 발신</li><li>음성 녹음·목소리 보관(클로닝)</li><li>흑백사진 복원</li><li>AI 자서전 생성</li></ul>' +
@@ -1896,11 +2185,11 @@ body.no-scroll{overflow:hidden}
         '<h4>3. 실물 양장본 제작·배송·교환</h4>' +
         '<ul><li>실물 양장본은 <strong>인쇄·제작 착수 전까지 취소</strong>할 수 있습니다.</li><li>제작 완료·배송 후 단순 변심에 의한 반품·환불은 제공되지 않습니다.</li><li>파손·오인쇄·배송 중 훼손 시 수령일로부터 7일 이내 파손 부위 사진을 첨부해 알려주시면 <strong>무료로 재제작</strong>해 드립니다.</li></ul>' +
         '<h4>4. 정기 구독 해지 및 다음 주기 자동결제 중단</h4>' +
-        '<ul><li>월간·연간 구독은 <strong>다음 결제일 전까지 언제든 해지</strong>할 수 있습니다.</li><li>해지 시 다음 결제일부터 자동결제가 중단되며, 이미 개시된 구독 기간의 잔여 일할 환불은 제공되지 않습니다.</li><li>해지 방법: 앱 [기념일·효도] &gt; 요금제에서 해지하거나 <strong>wndhks95@gmail.com</strong>으로 요청(정식 출시 후 앱 내 ‘구독 관리’ 메뉴 제공 예정).</li></ul>' +
+        '<ul><li>월간·연간 구독은 <strong>다음 결제일 전까지 언제든 해지</strong>할 수 있습니다.</li><li>해지 시 다음 결제일부터 자동결제가 중단되며, 이미 개시된 구독 기간의 잔여 일할 환불은 제공되지 않습니다.</li><li>해지 방법: 앱 [기념일·효도] &gt; 요금제에서 해지하거나 <strong>앱 [설정] &gt; 문의하기</strong>로 요청(정식 출시 후 앱 내 ‘구독 관리’ 메뉴 제공 예정).</li></ul>' +
         '<h4>5. 서비스 장애·이중결제 시 전액 환불 예외</h4>' +
         '<ul><li>같은 기간에 <strong>이중결제</strong>가 된 경우, 이중 청구된 금액 전액을 환불합니다.</li><li><strong>서비스 장애</strong>로 약속된 기간 동안 서비스를 이용할 수 없었던 경우, 장애 기간에 해당하는 금액을 일할 계산해 환불하거나 이용 기간을 연장해 드립니다.</li></ul>' +
         '<h4>6. 문의처</h4>' +
-        '<p>이메일 <strong>wndhks95@gmail.com</strong> — 신청자 성함·연락처·결제일을 함께 알려주시면 더 빠르게 확인할 수 있습니다.</p>'
+        '<p><strong>앱 [설정] &gt; 문의하기</strong>(정식 출시 전에는 이 페이지의 ‘무료 사전예약’ 신청서 문의 칸) — 신청자 성함·연락처·결제일을 함께 알려주시면 더 빠르게 확인할 수 있습니다.</p>'
     },
     terms: {
       title: '이용약관(요약)',
@@ -1931,7 +2220,7 @@ body.no-scroll{overflow:hidden}
         '<h4>5. 3중 동의</h4>' +
         '<ul><li>① 신청자(자녀) 전자 동의</li><li>② 부모님 첫 통화 시작 30초 내 육성 동의 녹취(녹음·사진·사후 AI 복원 활용)</li><li>③ 초대된 가족의 열람·업로드 동의</li></ul>' +
         '<h4>6. 동의 철회·열람·삭제 요청</h4>' +
-        '<p>wndhks95@gmail.com으로 언제든 요청할 수 있으며, 확인 후 지체 없이 처리합니다.</p>'
+        '<p>앱 [설정] &gt; 문의하기(정식 출시 전에는 이 페이지의 ‘무료 사전예약’ 신청서 문의 칸)로 언제든 요청할 수 있으며, 확인 후 지체 없이 처리합니다.</p>'
     }
   };
   var legalModal = document.getElementById('legalModal');
