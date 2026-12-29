@@ -850,6 +850,33 @@ details.faq summary::after{right:2px;top:50%;width:30px;height:30px;display:grid
 .footer-links.vertical{flex-direction:column;align-items:flex-start;gap:0}
 .footer-legal{margin-top:34px;padding-top:22px;border-top:1px dashed rgba(70,50,28,.2)}
 
+/* ---------- 배경음악 토글 (우측 상단) ---------- */
+.bgm-toggle{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  height:44px;min-width:44px;padding:0 11px;border-radius:999px;
+  border:1px solid rgba(70,50,28,.16);background:rgba(255,253,248,.6);
+  color:var(--ink-2);font-size:13.5px;font-weight:700;letter-spacing:-.01em;line-height:1;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease,transform .15s ease;
+}
+.bgm-toggle:hover{border-color:rgba(154,85,24,.45);color:var(--amber-deep);background:rgba(255,253,248,.92)}
+.bgm-toggle:active{transform:translateY(1px)}
+.bgm-toggle:focus-visible{outline:2.5px solid var(--amber);outline-offset:2px}
+.bgm-toggle svg{width:20px;height:20px;display:block;flex:none}
+.bgm-toggle .bgm-ico-on{display:none}
+.bgm-toggle .bgm-label{display:none;white-space:nowrap}
+.bgm-toggle[aria-pressed="true"]{
+  border-color:rgba(194,115,42,.55);color:#8A4710;
+  background:linear-gradient(135deg,#FBE7C8,#F4D29C);
+  box-shadow:0 8px 18px -10px rgba(194,115,42,.7),inset 0 1px 0 rgba(255,255,255,.7);
+}
+.bgm-toggle[aria-pressed="true"] .bgm-ico-on{display:block}
+.bgm-toggle[aria-pressed="true"] .bgm-ico-off{display:none}
+@media (min-width:1120px){
+  .bgm-toggle{padding:0 14px 0 11px}
+  .bgm-toggle .bgm-label{display:inline}
+}
+
 /* ---------- 정책 모달 ---------- */
 .modal-card{border-radius:28px;padding:30px 28px 24px;background:linear-gradient(180deg,#FFFEFB,#FAF3E5);border:1px solid rgba(255,255,255,.8);box-shadow:0 40px 90px -30px rgba(20,12,6,.6)}
 .m-badge{background:linear-gradient(135deg,#F8E5C9,#F1D4A6);border-color:rgba(194,115,42,.28)}
@@ -920,6 +947,11 @@ details.faq summary::after{right:2px;top:50%;width:30px;height:30px;display:grid
       <a class="navlink" href="#trust">보안 약속</a>
       <a class="navlink" href="#faq">자주 묻는 질문</a>
       <a class="btn btn-primary btn-sm" href="#reserve">무료 사전예약</a>
+      <button class="bgm-toggle" id="bgmToggle" type="button" aria-pressed="false" aria-label="음악 켜기" title="음악 켜기">
+        <svg class="bgm-ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4-3.6v12.2l-4-3.6H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+        <svg class="bgm-ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3l4-3.6v12.2l-4-3.6H4z"/><path d="M15.5 9.2a4.4 4.4 0 0 1 0 5.6"/><path d="M18.3 6.6a8 8 0 0 1 0 10.8"/></svg>
+        <span class="bgm-label" id="bgmLabel">음악 켜기</span>
+      </button>
     </nav>
   </div>
 </header>
@@ -1730,6 +1762,8 @@ details.faq summary::after{right:2px;top:50%;width:30px;height:30px;display:grid
   <a class="btn btn-amber" href="#reserve">무료 사전예약 하기 · 선착순 10가족</a>
 </div>
 
+<audio id="bgmAudio" src="ambient-warm.mp3" loop preload="none" playsinline></audio>
+
 <script>
 (function () {
   'use strict';
@@ -2164,6 +2198,77 @@ details.faq summary::after{right:2px;top:50%;width:30px;height:30px;display:grid
     legalModal.addEventListener('mousedown', function (e) { if (e.target === legalModal) closeLegal(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !legalModal.hidden) closeLegal(); });
   }
+})();
+</script>
+<script>
+(function () {
+  'use strict';
+  // ===== 잔잔한 배경음악 (기본 음소거 · 우측 상단 토글 · 목소리 샘플 재생 시 자동 일시정지) =====
+  var bgm = document.getElementById('bgmAudio');
+  var btn = document.getElementById('bgmToggle');
+  var label = document.getElementById('bgmLabel');
+  if (!bgm || !btn) return;
+  var TARGET_VOL = 0.30;
+  var on = false, fadeTimer = null, resumeAfterDuck = false;
+  bgm.volume = TARGET_VOL;
+
+  function paint() {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    var text = on ? '음악 끄기' : '음악 켜기';
+    btn.setAttribute('aria-label', text);
+    btn.setAttribute('title', text);
+    if (label) label.textContent = text;
+  }
+  function stopFade() {
+    if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; }
+  }
+  function fadeTo(target, ms) {
+    stopFade();
+    var from = bgm.volume, start = Date.now();
+    fadeTimer = setInterval(function () {
+      var k = Math.min(1, (Date.now() - start) / ms);
+      bgm.volume = Math.max(0, Math.min(1, from + (target - from) * k));
+      if (k >= 1) stopFade();
+    }, 30);
+  }
+  function startBgm(fade) {
+    bgm.volume = fade ? 0.0001 : TARGET_VOL;
+    var p = bgm.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(function () { on = false; paint(); });
+    }
+    if (fade) fadeTo(TARGET_VOL, 450);
+  }
+  function pauseBgm() {
+    stopFade();
+    bgm.pause();
+  }
+  btn.addEventListener('click', function () {
+    on = !on;
+    resumeAfterDuck = false;
+    paint();
+    if (on) startBgm(true);
+    else pauseBgm();
+  });
+  function duck() {
+    if (!on) return;
+    resumeAfterDuck = true;
+    if (!bgm.paused) pauseBgm();
+  }
+  function unduck() {
+    if (on && resumeAfterDuck) {
+      resumeAfterDuck = false;
+      startBgm(false);
+    }
+  }
+  ['pvAudioPreview', 'pvVideoPreview'].forEach(function (id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener('play', duck);
+    el.addEventListener('pause', unduck);
+    el.addEventListener('ended', unduck);
+  });
+  paint();
 })();
 </script>
 </body>
