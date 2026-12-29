@@ -260,6 +260,34 @@ p{margin:0}
 .pilot-title{margin-top:10px;font-family:var(--serif);font-size:20px;font-weight:800;line-height:1.4;color:#FFF3DF}
 .pilot-desc{margin-top:6px;font-size:14.5px;font-weight:600;line-height:1.68;color:#EAD6B6;overflow-wrap:anywhere}
 .pilot-desc strong{color:#FFD9A0;font-weight:800}
+.pilot-inquiry-line{margin-top:10px}
+.pilot-inquiry-btn{margin-top:14px;padding:14px 22px;font-size:15.5px}
+/* ---------- 사용의사 · 이메일 문의 (요금제 상단) ---------- */
+.inquiry-box{
+  margin-top:16px;padding:26px 24px 22px;border-radius:24px;
+  display:grid;grid-template-columns:.85fr 1.15fr;gap:20px 28px;align-items:start;
+  background:linear-gradient(165deg,#FFFBF3,#F8EAD2);
+  border:1.5px solid rgba(231,163,84,.7);
+  box-shadow:0 24px 46px -24px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.8);
+  color:var(--ink);
+}
+.inquiry-box.flash{animation:inquiryFlash 1.2s ease}
+@keyframes inquiryFlash{0%{box-shadow:0 0 0 0 rgba(231,163,84,.9),0 24px 46px -24px rgba(0,0,0,.6)}100%{box-shadow:0 0 0 14px rgba(231,163,84,0),0 24px 46px -24px rgba(0,0,0,.6)}}
+.inquiry-kicker{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:var(--amber);color:#2C2118;font-size:12px;font-weight:800;letter-spacing:.02em;line-height:1.5}
+.inquiry-title{margin-top:10px;font-family:var(--serif);font-size:22px;font-weight:800;line-height:1.35;color:var(--ink)}
+.inquiry-desc{margin-top:7px;font-size:14px;font-weight:600;line-height:1.65;color:var(--ink-2);overflow-wrap:anywhere}
+.inquiry-form .field{margin-top:0}
+.inquiry-form .field + .field{margin-top:14px}
+.inquiry-form textarea{min-height:104px}
+.inquiry-form .form-msg{margin-top:10px}
+.inquiry-submit{width:100%;margin-top:8px;padding:15px 20px;border:0;border-radius:14px;background:linear-gradient(135deg,#F6D49A,#E7A354);color:#2A1B12;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px -10px rgba(194,115,42,.7)}
+.inquiry-submit:hover{filter:brightness(1.04)}
+.inquiry-submit[disabled]{opacity:.65;cursor:progress}
+.inquiry-foot{margin-top:10px;font-size:12.3px;line-height:1.55;color:var(--ink-3);text-align:center}
+.inquiry-success{padding:8px 2px}
+.inquiry-success-title{font-family:var(--serif);font-size:20px;font-weight:800;line-height:1.4;color:var(--ink)}
+.inquiry-success-desc{margin-top:8px;font-size:14.5px;font-weight:600;line-height:1.65;color:var(--ink-2)}
+.inquiry-again{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;padding:0 2px;border:0;background:none;color:var(--amber-deep);font:inherit;font-size:13.5px;font-weight:800;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .pricing.unlock-flash{animation:unlockFlash 1.2s ease}
 @keyframes unlockFlash{0%{box-shadow:0 0 0 0 rgba(231,163,84,.85)}100%{box-shadow:0 0 0 16px rgba(231,163,84,0)}}
 .price-note{position:relative;margin-top:26px;font-size:14px;color:#B9A587;display:flex;gap:8px;align-items:flex-start}
@@ -913,6 +941,10 @@ details.faq summary::after{right:2px;top:50%;width:30px;height:30px;display:grid
   .photo-restore .split{white-space:nowrap}
   .pilot-notice{padding:18px 14px 16px;border-radius:20px}
   .pilot-title{font-size:19px}
+  .pilot-inquiry-btn{width:100%;padding:14px 16px;font-size:15px}
+  .inquiry-box{grid-template-columns:1fr;gap:14px;padding:20px 16px 18px;border-radius:20px}
+  .inquiry-title{font-size:20px}
+  .inquiry-desc{font-size:13.5px}
   .why-card,.case-card,.pv-card,.trust-card{padding:24px 20px 22px}
   .phase{padding:28px 22px 26px}
   .letter{padding:72px 0}
@@ -1351,6 +1383,40 @@ details.faq summary::after{right:2px;top:50%;width:30px;height:30px;display:grid
         <h2 class="h2" id="price-title">우리 가족에게 맞는 요금제를<br>골라 주세요</h2>
         <p class="lead">현재는 <strong>시범운용(파일럿) 기간</strong>으로 실제 결제는 진행되지 않습니다. 마음에 드는 플랜을 눌러 선택해 두시면 사전예약 신청서에 그대로 담깁니다.</p>
 
+        <div class="pilot-notice" id="pilotNotice" role="note" aria-label="시범운용 기간 안내">
+          <span class="pilot-badge">시범운용(파일럿) 기간</span>
+          <p class="pilot-title">지금은 실제 결제가 진행되지 않습니다</p>
+          <p class="pilot-desc">현재 온기는 <strong>시범운용(파일럿) 기간</strong>으로, 신청과 상담 모두 무료입니다.<br>아래 금액은 정식 출시 때 적용될 기준 요금이며, 신청하시면 순차적으로 안내드려요.</p>
+          <p class="pilot-desc pilot-inquiry-line">사용 의사가 있으시거나 궁금한 점이 있으시면 <strong>아래 문의 칸에 이메일을 남겨 주세요.</strong></p>
+          <button type="button" class="btn btn-amber pilot-inquiry-btn" id="pilotInquiryBtn">이메일로 사용의사·문의 남기기</button>
+        </div>
+
+        <div class="inquiry-box" id="pricingInquiry" aria-labelledby="inquiry-title">
+          <div class="inquiry-head">
+            <span class="inquiry-kicker">사용의사 · 이메일 문의</span>
+            <h3 class="inquiry-title" id="inquiry-title">사용 의사가 있으신가요?</h3>
+            <p class="inquiry-desc">답변받을 이메일과 사용 의사·궁금한 점을 적어 보내주시면 입력하신 이메일로 직접 답변드려요.</p>
+          </div>
+          <form id="inquiryForm" class="inquiry-form" novalidate>
+            <div class="field">
+              <label class="lbl" for="q-email">답변받을 이메일<span class="req" aria-hidden="true">*</span></label>
+              <input type="email" id="q-email" name="q-email" autocomplete="email" inputmode="email" placeholder="예) name@example.com" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label class="lbl" for="q-message">사용의사 / 문의 내용<span class="req" aria-hidden="true">*</span></label>
+              <textarea id="q-message" name="q-message" rows="4" maxlength="1000" placeholder="예) 부모님께 써보고 싶은데 시범운용 신청하고 싶어요." required></textarea>
+            </div>
+            <p class="form-msg" id="inquiryMsg" role="alert" aria-live="polite"></p>
+            <button type="submit" class="inquiry-submit" id="inquirySubmit">이메일로 문의 보내기</button>
+            <p class="inquiry-foot">보내주신 이메일은 이 문의에 대한 답변 용도로만 사용합니다.</p>
+          </form>
+          <div class="inquiry-success" id="inquirySuccess" role="status" aria-live="polite" hidden>
+            <p class="inquiry-success-title">문의가 접수되었습니다</p>
+            <p class="inquiry-success-desc">문의가 접수되었습니다. 입력하신 이메일로 답변드릴게요.</p>
+            <button type="button" class="inquiry-again" id="inquiryAgain">다른 문의 남기기</button>
+          </div>
+        </div>
+
         <div class="plan-grid" role="radiogroup" aria-labelledby="price-title">
           <label class="plan-card" data-plan="free">
             <input class="plan-radio" type="radio" name="ongi-plan" value="free">
@@ -1432,12 +1498,6 @@ details.faq summary::after{right:2px;top:50%;width:30px;height:30px;display:grid
             <li>월간·연간 구독은 다음 결제일 전 언제든 해지할 수 있으며, 이미 개시된 기간의 잔여 일할 환불은 제공되지 않습니다.</li>
           </ul>
           <button type="button" class="refund-link" data-legal="refund">환불·청약철회 정책 전문 보기 →</button>
-        </div>
-
-        <div class="pilot-notice" id="pilotNotice" role="note" aria-label="시범운용 기간 안내">
-          <span class="pilot-badge">시범운용(파일럿) 기간</span>
-          <p class="pilot-title">지금은 실제 결제가 진행되지 않습니다</p>
-          <p class="pilot-desc">현재 온기는 <strong>시범운용(파일럿) 기간</strong>으로, 신청과 상담 모두 무료입니다.<br>아래 금액은 정식 출시 때 적용될 기준 요금이며, 신청하시면 순차적으로 안내드려요.</p>
         </div>
 
         <p class="price-note">
@@ -1986,6 +2046,111 @@ details.faq summary::after{right:2px;top:50%;width:30px;height:30px;display:grid
     setError('');
     form.elements.name.focus();
   });
+
+  // ===== 사용의사 · 이메일 문의 (요금제 상단) =====
+  var inquiryBox = document.getElementById('pricingInquiry');
+  var inquiryForm = document.getElementById('inquiryForm');
+  var inquiryMsg = document.getElementById('inquiryMsg');
+  var inquirySubmit = document.getElementById('inquirySubmit');
+  var inquirySuccess = document.getElementById('inquirySuccess');
+  var inquiryAgain = document.getElementById('inquiryAgain');
+  var pilotInquiryBtn = document.getElementById('pilotInquiryBtn');
+  var inquirySending = false;
+
+  if (pilotInquiryBtn && inquiryBox) {
+    pilotInquiryBtn.addEventListener('click', function () {
+      inquiryBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      inquiryBox.classList.remove('flash');
+      void inquiryBox.offsetWidth;
+      inquiryBox.classList.add('flash');
+      var emailEl = document.getElementById('q-email');
+      if (emailEl && inquiryForm && !inquiryForm.hidden) {
+        setTimeout(function () { try { emailEl.focus({ preventScroll: true }); } catch (e) { emailEl.focus(); } }, 350);
+      }
+    });
+  }
+
+  if (inquiryForm) {
+    inquiryForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (inquirySending) return;
+      inquiryMsg.textContent = '';
+      inquiryMsg.classList.remove('ok');
+      var emailEl = document.getElementById('q-email');
+      var messageEl = document.getElementById('q-message');
+      var email = emailEl.value.trim();
+      var message = messageEl.value.trim();
+      emailEl.setAttribute('aria-invalid', 'false');
+      messageEl.setAttribute('aria-invalid', 'false');
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        emailEl.setAttribute('aria-invalid', 'true');
+        emailEl.focus();
+        inquiryMsg.textContent = '답변받을 이메일 주소를 정확히 입력해 주세요. 예) name@example.com';
+        return;
+      }
+      if (message.length < 1) {
+        messageEl.setAttribute('aria-invalid', 'true');
+        messageEl.focus();
+        inquiryMsg.textContent = '사용의사 또는 문의 내용을 입력해 주세요.';
+        return;
+      }
+      var payload = {
+        name: '이메일 문의',
+        contact: email,
+        email: email,
+        interest: '사용의사 문의',
+        intent: '결제칸 이메일 문의',
+        note: '[결제칸 문의] ' + message,
+        plan: selectedPlan,
+        plan_name: PLANS[selectedPlan].name,
+        plan_price: PLANS[selectedPlan].price,
+        source: 'landing:pricing-inquiry',
+        hp: ''
+      };
+      inquirySending = true;
+      inquirySubmit.disabled = true;
+      inquirySubmit.textContent = '문의 보내는 중…';
+      var done = function (ok) {
+        inquirySending = false;
+        if (ok) {
+          inquiryForm.hidden = true;
+          inquiryForm.style.display = 'none';
+          inquiryMsg.textContent = '';
+          if (inquirySuccess) inquirySuccess.hidden = false;
+          if (inquirySuccess) inquirySuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          inquirySubmit.disabled = false;
+          inquirySubmit.textContent = '이메일로 문의 보내기';
+          inquiryMsg.textContent = '전송에 실패했습니다. 잠시 후 다시 시도해 주세요.';
+        }
+      };
+      try {
+        fetch(ONGI_WEBHOOK, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function () { done(true); }).catch(function () { done(false); });
+      } catch (err) {
+        done(false);
+      }
+    });
+  }
+
+  if (inquiryAgain) {
+    inquiryAgain.addEventListener('click', function () {
+      if (!inquiryForm) return;
+      inquiryForm.reset();
+      inquiryForm.hidden = false;
+      inquiryForm.style.display = '';
+      if (inquirySuccess) inquirySuccess.hidden = true;
+      inquirySubmit.disabled = false;
+      inquirySubmit.textContent = '이메일로 문의 보내기';
+      inquiryMsg.textContent = '';
+      var emailEl = document.getElementById('q-email');
+      if (emailEl) emailEl.focus();
+    });
+  }
 
   // ===== 온기 미리보기: 잠금 파형 · AI 전화 예약 데모 · 동영상/녹음본 첨부 (로컬 시연) =====
   (function initPreview() {
